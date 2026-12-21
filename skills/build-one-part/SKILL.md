@@ -1,0 +1,31 @@
+---
+name: build-one-part
+description: Plainflow stage 6 - builds one part, proof and automatic test first, then hands over to checking and saving. Use in a plainflow project for the next part or one small change.
+---
+
+# Build one part
+
+One part, from start to proof, before touching the next.
+
+## Steps
+
+1. Load the `plainflow-basics` skill. Read `STATUS.md`, the current part's file, the golden example in the plan, and `GLOSSARY.md`. For each file this part will touch, read its `used by` list (`code_map.py --focus <file>`, or its entry in `plainflow/MAP.md`) and the learnings that touch it (`learnings.py list`). Set the part's status to `building`.
+   - For a side job or a tiny, quick or small path (work that isn't one of the planned parts), first write the current path, stage and part on the `Paused path` line of `STATUS.md` if `STATUS.md` shows another, longer path under way and the line is empty. Then write a one-off part file in `plainflow/parts/` with the next free number, holding the request, the expected result (the golden example, or one sentence for a tiny change), the proof and a short checklist. Mark it `Kind: one-off`.
+2. Before any code, tell the person in one line which proof you will show at the end, unless they already saw it with the list of parts.
+3. Test first, where it fits: turn the part's checklist and the golden example into automatic tests. Run them and watch them fail for the right reason (red). Then build until they pass (green). A part that is only about looks takes its proof from screenshots instead. When the result can't be tested automatically at a fair cost (instructions for an AI, writing), comparing the output with the golden example is the test.
+4. Build the smallest thing that meets the checklist:
+   - Name things in the code with the glossary's words.
+   - Follow the good patterns already in the project.
+   - Stay inside this part. Ideas for elsewhere go on the `Later` line of `STATUS.md`.
+5. Run all the automatic tests, and confirm they really ran: the count is above zero and includes the new ones.
+6. An error the person saw, or one that could come back, gets an alarm (quality rule 4) before you move on.
+   - Rebuild the code map and write a `what:` line for each new file that matters. When the part involved a real choice between options, or an approach that failed, save a learning (`plainflow-basics`, REFERENCE.md, "Saving a learning").
+7. Call `check-it-works`, then `save-progress`. Set the part's status to `done` only after both. For a planned part, point `STATUS.md` at the next part. A one-off part leaves the plan's pointer where it was and sets `Next step` to the next stage of the job's own path (on the small path, `fresh-eyes-review`). When the job's path has no stage left, set `Next step` back to what `Paused path` holds and clear that line.
+
+## When stuck
+
+Two failed tries the same way means change the approach. If a different approach also fails, tell the person plainly what is blocking, with two or three options and your recommendation.
+
+## Done when
+
+The part's checklist is met, all automatic tests ran and passed, and `check-it-works` and `save-progress` have run.
