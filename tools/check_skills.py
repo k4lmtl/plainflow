@@ -4,6 +4,7 @@
 Run from the project root:  python tools/check_skills.py
 Exit code 0 means every check passed.
 """
+import datetime
 import re
 import sys
 from pathlib import Path
@@ -37,6 +38,8 @@ ALARMS = {
         "save it as a learning, not in that memory",
         # Efficiency: a big project's map cost more to read than it saved.
         "about 12,000 characters at most",
+        # Model and effort: without this stop point the AI would never wait for the switch.
+        "before a planned part that asks for another model or effort than the one in use",
     ],
     # Test 1 review: a personal email went on a save made on another computer.
     "save-progress": ["Check the save identity"],
@@ -55,7 +58,16 @@ ALARMS = {
     ],
     # Test 1 review: a new feature overwrote the plan and the part files.
     "write-the-plan": ["keep it: write the new plan to `plainflow/plans/"],
-    "split-into-parts": ["after the highest number already in `parts/`"],
+    "split-into-parts": [
+        "after the highest number already in `parts/`",
+        # Model and effort: the person asked for them in each part's name and in a list.
+        "# NN: <title> (<model> <effort>)",
+        "`plainflow/parts/NN-short-name-<model>-<effort>.md`",
+        "Show the final list, one line per part",
+    ],
+    # Model and effort: a recommendation nobody sees before the part starts changes nothing.
+    "build-one-part": ["compare the model and effort at the end of its name with the ones in use"],
+    "pass-the-baton": ["give the two commands to type first in the new conversation"],
     # Test 1: no entry for a plan that is mostly built.
     "know-the-project": [
         "A written plan that is mostly built already",
@@ -111,6 +123,43 @@ def check_reference(names, problems):
             if part not in (in_ref if ref_md else in_core):
                 where = "REFERENCE.md" if ref_md else "SKILL.md"
                 problems.append(f'skills/{name}/SKILL.md: points to "{part}" in plainflow-basics {where}, which has no such part')
+
+
+# Model and effort for a part: only what the person can type after /model and /effort,
+# and only what may go in a part's name.
+MODEL_SECTION = "Model and effort for a part"
+MODEL_ADVICE = {"sonnet low", "sonnet medium", "opus low", "opus medium", "opus high"}
+IN_A_NAME = re.compile(r"\(((?:haiku|sonnet|opus|fable)\b[^)\n]*)\)", re.I)
+
+
+def model_table(ref):
+    """The table's recommendations, in order, and the section they came from."""
+    section = ref.split(f"## {MODEL_SECTION}\n", 1)[-1].split("\n## ", 1)[0]
+    return re.findall(r"^\|.*\| `([^`|]+)` \|$", section, re.M), section
+
+
+def check_model_advice(ref, texts, today=None):
+    """Problems in the model and effort table, and in the names shown as examples."""
+    problems = []
+    advice, section = model_table(ref)
+    if f"## {MODEL_SECTION}\n" not in ref or not advice:
+        return [f'REFERENCE.md: the "{MODEL_SECTION}" table is missing or unreadable']
+    for item in advice:
+        if item not in MODEL_ADVICE:
+            problems.append(f"REFERENCE.md: the table recommends '{item}', which a part's name can't hold")
+    found = re.search(r"^Checked: (\d{4}-\d{2}-\d{2}), with .+?\d", section, re.M)
+    try:
+        when = datetime.date.fromisoformat(found.group(1)) if found else None
+    except ValueError:
+        when = None
+    # One day of slack: the date may come from another time zone.
+    if when is None or when > (today or datetime.date.today()) + datetime.timedelta(days=1):
+        problems.append('REFERENCE.md: the model table needs a "Checked: <date>, with <versions>" line, not in the future')
+    for where, text in texts.items():
+        for name in IN_A_NAME.findall(text):
+            if name not in advice:
+                problems.append(f"{where}: shows a part named '({name})', which the table never recommends")
+    return problems
 
 
 def frontmatter(text):
@@ -173,6 +222,10 @@ def main():
             if "://" not in link and not (path.parent / link).exists():
                 problems.append(f"{where}: link to missing file {link}")
     check_reference(names, problems)
+    ref = (SKILLS / "plainflow-basics" / "REFERENCE.md").read_text(encoding="utf-8")
+    pages = [SKILLS / name / "SKILL.md" for name in names] + [ROOT / "README.md", ROOT / "README.pt-BR.md"]
+    texts = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in pages if p.is_file()}
+    problems += check_model_advice(ref, texts)
     if problems:
         print("\n".join(problems))
         print(f"\n{len(problems)} problem(s) in {len(names)} skills.")

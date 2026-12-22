@@ -71,6 +71,8 @@ Show the technical term once, in parentheses, the first time the plain word appe
 | terminal, command line | command window | janela de comandos |
 | directory | folder | pasta |
 | localhost | your computer only | só no seu computador |
+| model (Opus, Sonnet) | AI model | modelo |
+| effort, reasoning effort | effort (how much the AI thinks) | esforço (quanto a IA pensa) |
 | context window | memory | memória |
 | memory kept between conversations (Claude Code Project memory, auto memory) | the AI's notes | anotações da IA |
 | handoff | passing the baton | passar o bastão |

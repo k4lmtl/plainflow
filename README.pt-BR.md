@@ -17,7 +17,7 @@ A skill guia **plainflow** conduz tudo. Ela olha o que você pediu, escolhe quan
 | 1 | `understand-the-idea` | Perguntas em rodadas, cada uma com uma resposta sugerida; um dicionário do projeto; um exemplo do resultado certo |
 | 2 | `see-before-deciding` | Dois ou três rascunhos rápidos para escolher olhando (opcional) |
 | 3 | `write-the-plan` | Um plano curto, aprovado por você |
-| 4 | `split-into-parts` | Partes pequenas que funcionam sozinhas, aprovadas por você |
+| 4 | `split-into-parts` | Partes pequenas que funcionam sozinhas, aprovadas por você, cada uma com o modelo e o esforço recomendados no nome |
 | 5 | `prepare-the-base` | Pasta, ferramentas, primeiro salvamento, cópia online privada |
 | 6 | `build-one-part` | Uma parte de cada vez |
 | 7 | `check-it-works` | Prova com captura de tela: o que era esperado e o que apareceu |
@@ -44,9 +44,21 @@ Dois programas pequenos vêm com as skills, em `skills/plainflow-basics/scripts/
 - `code_map.py` escreve `plainflow/MAP.md`: para cada arquivo, o que ele define, quais arquivos usa e quais o usam. A IA lê esse mapa no começo de cada conversa em vez de ler o projeto inteiro de novo. Ele lê GDScript e cenas da Godot, JavaScript, TypeScript, HTML, CSS, Python e C#. O mapa fica abaixo de uns 12 mil caracteres (cerca de 3 mil tokens) mesmo em projetos de mil arquivos; o resto está a um comando de distância (`--focus`).
 - `learnings.py` guarda as decisões em `.trail/learnings/` (o que foi decidido, o que foi descartado, o que precisa de cuidado), no mesmo formato do [Trail-Code](https://github.com/trailhq/Trail-Code), e confere cada mudança contra elas antes de salvar. Uma decisão marcada como "regra que nunca se quebra" nunca é quebrada sem perguntar a você. Esses arquivos são a única cópia: se você usa um Projeto do Claude Code ou outra memória que dura entre conversas, ela recebe só uma linha apontando para eles.
 
+### Qual modelo usar em cada parte
+
+O nome de cada parte termina com o modelo e o esforço que combinam com ela, e a IA mostra a lista inteira depois de montar as partes:
+
+```
+1. O rato anda e pula (opus medium): é a base do jogo
+2. Mais dois inimigos (sonnet medium): repete o que já existe
+3. Salvar a partida (opus high): um erro aqui perde dados
+```
+
+É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
+
 ### Quando a IA para e pergunta
 
-Para aprovar o plano, para aprovar as partes, antes de publicar e antes de qualquer coisa que não dá para desfazer. Criar contas, aceitar termos, pagar e digitar senhas são sempre passos seus; a IA deixa tudo pronto e guia você.
+Para aprovar o plano, para aprovar as partes, quando uma parte combina com outro modelo ou esforço, antes de publicar e antes de qualquer coisa que não dá para desfazer. Criar contas, aceitar termos, pagar e digitar senhas são sempre passos seus; a IA deixa tudo pronto e guia você.
 
 ## Instalar
 
@@ -70,8 +82,8 @@ Depois abra o Claude Code na pasta do seu projeto e diga o que quer fazer, por e
 ## Para quem quer contribuir
 
 - As skills são escritas em inglês; a IA sempre conversa com a pessoa no idioma dela.
-- `python3 tools/check_skills.py` (ou `python` no Windows) confere todas as skills com as regras do formato (nome, descrição, tamanho, links e menções a outras skills e programas).
-- `python3 -m unittest discover -s tests` roda os testes do mapa do código e das decisões, em projetos pequenos em `tests/fixtures/` cujas ligações já são conhecidas.
+- `python3 tools/check_skills.py` (ou `python` no Windows) confere todas as skills com as regras do formato (nome, descrição, tamanho, links, menções a outras skills e programas, e a tabela de modelo e esforço).
+- `python3 -m unittest discover -s tests` roda os testes do mapa do código e das decisões, em projetos pequenos em `tests/fixtures/` cujas ligações já são conhecidas, e da conferência de modelo e esforço.
 - As notas dos salvamentos seguem `tipo: descrição`, com a descrição no idioma de quem contribui.
 - A pasta `plainflow/` é o projeto do próprio plainflow, guardado com ele: situação, plano e diários de teste.
 

@@ -20,7 +20,7 @@ Long conversations make the AI slower and more forgetful well before its memory 
    - the next step;
    - the skills to load first: `plainflow`, then the current stage's skill.
    Leave out passwords, keys and personal data.
-5. Give the person one line, ready to paste into a new conversation opened in the same folder: `Use plainflow. Read plainflow/BATON.md and continue.` When `Tools` says the work runs on another computer than the person's, the file doesn't reach them: put the summary in your message as well, as one block they can copy into the new conversation.
+5. Give the person one line, ready to paste into a new conversation opened in the same folder: `Use plainflow. Read plainflow/BATON.md and continue.` If the next part's name ends in a model and effort, give the two commands to type first in the new conversation (`/model opus`, then `/effort medium`): a new conversation is the cheapest moment to switch. When `Tools` says the work runs on another computer than the person's, the file doesn't reach them: put the summary in your message as well, as one block they can copy into the new conversation.
 
 ## Done when
 

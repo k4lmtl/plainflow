@@ -40,6 +40,26 @@ with the text on standard input under the headings `## Decided`, `## Tried and r
 - Something about the person rather than the project (how they like to be talked to) can stay in that memory.
 - Found a decision in that memory that no learning holds: save it as a learning. Then, with the person's yes, take it out of the memory; the pointer line stays.
 
+## Model and effort for a part
+
+The recommendation is advice, and the person does the switching. Write it the way Claude Code takes it: the model's short name (`sonnet`, `opus`), which always means the newest version, so never a version number, and the effort.
+
+| Kind of part | Recommend |
+|---|---|
+| A small exact change: a text, a color, a number, a setting | `sonnet low` |
+| More of what the project already has (another enemy, item or page like the existing ones), or mostly writing | `sonnet medium` |
+| Everything else: the first part, anything new, movement, animation, 3D, screens where looks matter | `opus medium` |
+| Systems that change each other, data that could be lost (a saved game too), money, logins, personal data, an error nobody knows the cause of | `opus high` |
+
+- The hardest thing in the part decides. In doubt, `opus medium`.
+- Never `sonnet` above `medium`: `opus medium` does better for about the same cost. `xhigh`, `max` and `fable` never go in a name; they are for after a failure.
+- **Step up after a failure.** The AI skipped something (a file, a check): one effort higher. It had everything it needed and still got it wrong: from `sonnet` to `opus medium`; from `opus`, to `high`, then `xhigh`. After that, split the part or change the approach. `fable` costs twice as much per token as `opus` and some plans charge it apart: say so, and leave the choice to the person.
+- **Changing it before the part starts:** change the title, the file name and `Current part` in `STATUS.md` together.
+- **Switching:** `/model opus`, then `/effort medium`, one at a time. The choice stays for later conversations. A new model reads the whole conversation again, so switch between parts, never in the middle of one; in a long conversation, offer to do it in a new one (`pass-the-baton`) or to carry on without switching. Changing only the effort costs nothing extra.
+- **Another AI tool:** use its own names for its lighter and its main model. When you don't know them, leave the recommendation out of the names.
+
+Checked: 2026-12-22, with Opus 5.6 and Sonnet 5.6. Score and cost per task then (Artificial Analysis): `sonnet` low 46, $0.56; medium 49, $0.74; high 54, $1.42. `opus` low 59, $1.44; medium 59, $1.62; high 61, $2.20; xhigh 62, $3.48; max 65, $11.56. When you know of a newer version, or this date is more than three months old, check first if you can: the names and levels at https://code.claude.com/docs/en/model-config, the scores and costs at https://artificialanalysis.ai. If a row no longer holds, recommend by what you found and tell the person in one line. If you can't check, use the table.
+
 ## Searching for secrets
 
 Look in the files (the learnings in `.trail/learnings/` and `plainflow/MAP.md` included), in every save (`git log -p`), and in the name and email written on each save (`git log --format='%an <%ae>'`). A personal email on a save counts as personal data. Found in the files: keep it out of the saves (`.gitignore`) and tell the person in plain words. Found in a save, an online copy or the chat: `.gitignore` doesn't fix that; follow "Secrets" in `SKILL.md` (replace it where it was issued).

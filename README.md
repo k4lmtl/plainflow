@@ -17,7 +17,7 @@ The **plainflow** guide skill leads the way. It looks at what you asked for, cho
 | 1 | `understand-the-idea` | Questions in rounds, each with a suggested answer; a project dictionary; an example of the right result |
 | 2 | `see-before-deciding` | Two or three quick drafts to choose by looking (optional) |
 | 3 | `write-the-plan` | A short written plan, approved by you |
-| 4 | `split-into-parts` | Small parts that each work on their own, approved by you |
+| 4 | `split-into-parts` | Small parts that each work on their own, approved by you, each with a recommended model and effort in its name |
 | 5 | `prepare-the-base` | Folder, tools, first save, private online copy |
 | 6 | `build-one-part` | One part at a time |
 | 7 | `check-it-works` | Proof with screenshots: what was expected, what appeared |
@@ -44,9 +44,21 @@ Two small programs come with the skills, in `skills/plainflow-basics/scripts/`. 
 - `code_map.py` writes `plainflow/MAP.md`: for each file, what it defines, which files it uses and which use it. The AI reads it at the start of each conversation instead of re-reading the whole project. It reads GDScript and Godot scenes, JavaScript, TypeScript, HTML, CSS, Python and C#. The map stays under about 12,000 characters (roughly 3,000 tokens) even in projects of a thousand files; the rest is one command away (`--focus`).
 - `learnings.py` keeps decisions in `.trail/learnings/` (what was decided, what was ruled out, what to watch out for), in the same format as [Trail-Code](https://github.com/trailhq/Trail-Code), and checks each change against them before saving. A decision marked "always follow" is never broken without asking you. These files are the only copy: if you use a Claude Code Project or another memory kept between conversations, it gets just one line pointing to them.
 
+### Which model for each part
+
+Each part's name ends in the model and effort that suit it, and the AI shows the whole list once the parts are made:
+
+```
+1. The mouse walks and jumps (opus medium): the base of the game
+2. Two more enemies (sonnet medium): repeats what exists
+3. Saving the game (opus high): an error here loses data
+```
+
+It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
+
 ### When the AI stops to ask you
 
-To approve the plan, to approve the parts, before publishing, and before anything that can't be undone. Creating accounts, accepting terms, paying and typing passwords are always your steps; the AI prepares everything and guides you.
+To approve the plan, to approve the parts, when a part suits another model or effort, before publishing, and before anything that can't be undone. Creating accounts, accepting terms, paying and typing passwords are always your steps; the AI prepares everything and guides you.
 
 ## Install
 
@@ -70,8 +82,8 @@ Then open Claude Code in your project's folder and say what you want to make, fo
 ## For contributors
 
 - Skills are written in English; the AI always talks to the person in their language.
-- `python3 tools/check_skills.py` (or `python` on Windows) checks every skill against the format rules (name, description, length, links, mentions of other skills and scripts).
-- `python3 -m unittest discover -s tests` runs the tests of the code map and the learnings, on small projects in `tests/fixtures/` whose links are known.
+- `python3 tools/check_skills.py` (or `python` on Windows) checks every skill against the format rules (name, description, length, links, mentions of other skills and scripts, the model and effort table).
+- `python3 -m unittest discover -s tests` runs the tests of the code map and the learnings, on small projects in `tests/fixtures/` whose links are known, and of the model and effort check.
 - Save notes follow `type: description`, with the description in the contributor's language.
 - The `plainflow/` folder is plainflow's own project kept with plainflow: its status, plan and test diaries.
 

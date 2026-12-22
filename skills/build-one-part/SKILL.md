@@ -11,6 +11,7 @@ One part, from start to proof, before touching the next.
 
 1. Load the `plainflow-basics` skill. Read `STATUS.md`, the current part's file, the golden example in the plan, and `GLOSSARY.md`. For each file this part will touch, read its `used by` list (`code_map.py --focus <file>`, or its entry in `plainflow/MAP.md`) and the learnings that touch it (`learnings.py list`). Set the part's status to `building`.
    - For a side job or a tiny, quick or small path (work that isn't one of the planned parts), first write the current path, stage and part on the `Paused path` line of `STATUS.md` if `STATUS.md` shows another, longer path under way and the line is empty. Then write a one-off part file in `plainflow/parts/` with the next free number, holding the request, the expected result (the golden example, or one sentence for a tiny change), the proof and a short checklist. Mark it `Kind: one-off`.
+   - For a planned part (one with no recommendation in its name gets one first: `plainflow-basics`, REFERENCE.md, "Model and effort for a part"), compare the model and effort at the end of its name with the ones in use. Different, or you can't tell and this is the first part built in this conversation: say in one line which to use and why, give the two commands to type (`/model opus`, then `/effort medium`), and wait. The person may go ahead without switching. Same, or the last part had the same recommendation: carry straight on.
 2. Before any code, tell the person in one line which proof you will show at the end, unless they already saw it with the list of parts.
 3. Test first, where it fits: turn the part's checklist and the golden example into automatic tests. Run them and watch them fail for the right reason (red). Then build until they pass (green). A part that is only about looks takes its proof from screenshots instead. When the result can't be tested automatically at a fair cost (instructions for an AI, writing), comparing the output with the golden example is the test.
 4. Build the smallest thing that meets the checklist:
@@ -24,7 +25,7 @@ One part, from start to proof, before touching the next.
 
 ## When stuck
 
-Two failed tries the same way means change the approach. If a different approach also fails, tell the person plainly what is blocking, with two or three options and your recommendation.
+Two failed tries the same way means change the approach. If a different approach also fails, tell the person plainly what is blocking, with two or three options and your recommendation. One option is a step up in effort or model: which one, in `plainflow-basics`, REFERENCE.md, "Model and effort for a part".
 
 ## Done when
 

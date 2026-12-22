@@ -34,7 +34,7 @@ plainflow keeps its files in a `plainflow/` folder at the project's root:
 | `GLOSSARY.md` | The project dictionary: project words with a one-line meaning, plus word swaps this person prefers |
 | `PLAN.md` | The plan (description) with the golden example. When a plan already exists under another name, `PLAN.md` points to it and adds only what is missing |
 | `plans/NN-name.md` | The plan of each later feature, linked from `PLAN.md` |
-| `parts/NN-name.md` | One file per part, numbered in build order |
+| `parts/NN-name.md` | One file per part, numbered in build order; a planned part's name ends in its recommended model and effort |
 | `proofs/NN-name.md` | Proofs that are text (an AI's reply, a report), when a screenshot can't hold them |
 | `MAP.md` | The code map: what each file defines, uses and is used by. Made by a program (see "Code map and learnings"); only its `what:` lines are written by hand |
 | `DIARY.md` | The test diary, when switched on |
@@ -42,7 +42,7 @@ plainflow keeps its files in a `plainflow/` folder at the project's root:
 
 Decisions live outside this folder, in `.trail/learnings/` at the project's root (see "Code map and learnings").
 
-Read `STATUS.md` and `GLOSSARY.md` before you act in any session, then refresh the code map and list the learnings ("Code map and learnings"). Update `STATUS.md` before you end any stage, so the next conversation never has to guess. Its keys are in REFERENCE.md, "STATUS.md template". Keep its keys, and the keys inside part files (`Status:`, `Comes after:`, `Kind:`), in English exactly as shown. Values that name a plainflow thing (a path, a stage, a skill, `none`, `yes`, `to do`, `building`, `done`) also stay in English, so every skill can read them; free text is in the person's language. The headings inside the templates of these skills are in English too: write them in the person's language in their files.
+Read `STATUS.md` and `GLOSSARY.md` before you act in any session, then refresh the code map and list the learnings ("Code map and learnings"). Update `STATUS.md` before you end any stage, so the next conversation never has to guess. Its keys are in REFERENCE.md, "STATUS.md template". Keep its keys, and the keys inside part files (`Status:`, `Comes after:`, `Kind:`), in English exactly as shown. Values that name a plainflow thing (a path, a stage, a skill, `none`, `yes`, `to do`, `building`, `done`, a model, an effort) also stay in English, so every skill can read them; free text is in the person's language. The headings inside the templates of these skills are in English too: write them in the person's language in their files.
 
 ## Code map and learnings
 
@@ -77,6 +77,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 - "STATUS.md template": when you create `STATUS.md`, or a key you need is missing from it.
 - "Saving a learning": before you save a learning, mark a rule never broken, or replace a learning.
 - "Memory outside the project": when the person asks you to remember something, or before you write anything to a memory kept outside the project.
+- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, or a part stays stuck.
 - "Searching for secrets": before a project's first save, and before anything goes online.
 - "Older projects and no Python": when the project has `plainflow/DECISIONS.md`, or `Tools` says `python=no`.
 - "Without commands": when `Tools` says `commands=no` or `commands=partly`.
@@ -110,6 +111,7 @@ Passwords, keys and tokens live in `.env` or similar files that the saves skip, 
 Between stop points, carry on by yourself and report in one line as each stage ends. Stop and wait for the person's yes only:
 
 - to approve the plan, and to approve the split into parts;
+- before a planned part that asks for another model or effort than the one in use (`build-one-part`, step 1), because only the person can switch;
 - before publishing;
 - before anything that can't be undone: deleting data or files the project didn't create, making files public, spending money, sending anything to other people.
 
