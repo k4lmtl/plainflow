@@ -226,6 +226,12 @@ def main():
     pages = [SKILLS / name / "SKILL.md" for name in names] + [ROOT / "README.md", ROOT / "README.pt-BR.md"]
     texts = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in pages if p.is_file()}
     problems += check_model_advice(ref, texts)
+    # Alarm: without the leading slash, "plainflow/ export-ignore" also left the guide
+    # skill (skills/plainflow) out of the ZIP that people download.
+    attributes = ROOT / ".gitattributes"
+    for line in attributes.read_text(encoding="utf-8").splitlines() if attributes.is_file() else []:
+        if "export-ignore" in line and not line.startswith("/"):
+            problems.append(f".gitattributes: '{line}' must start with '/', or it also hides folders inside skills/")
     if problems:
         print("\n".join(problems))
         print(f"\n{len(problems)} problem(s) in {len(names)} skills.")
