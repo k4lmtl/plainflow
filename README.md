@@ -51,7 +51,8 @@ Each part's name ends in the model and effort that suit it, and the AI shows the
 ```
 1. The mouse walks and jumps (opus medium): the base of the game
 2. Two more enemies (sonnet medium): repeats what exists
-3. Saving the game (opus high): an error here loses data
+3. Coin counter (opus low): new, but simple and easy to check
+4. Saving the game (opus high): an error here loses data
 ```
 
 It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.

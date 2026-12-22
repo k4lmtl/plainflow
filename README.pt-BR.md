@@ -51,7 +51,8 @@ O nome de cada parte termina com o modelo e o esforço que combinam com ela, e a
 ```
 1. O rato anda e pula (opus medium): é a base do jogo
 2. Mais dois inimigos (sonnet medium): repete o que já existe
-3. Salvar a partida (opus high): um erro aqui perde dados
+3. Contador de moedas (opus low): é novo, mas simples e fácil de conferir
+4. Salvar a partida (opus high): um erro aqui perde dados
 ```
 
 É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.

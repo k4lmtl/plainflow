@@ -44,7 +44,8 @@ Comes after: <none, or part numbers>
 ```
 1. O rato anda e pula (opus medium): é a base do jogo
 2. Mais dois inimigos (sonnet medium): repete o que já existe
-3. Salvar a partida (opus high): um erro aqui perde dados
+3. Contador de moedas (opus low): é novo, mas simples e fácil de conferir
+4. Salvar a partida (opus high): um erro aqui perde dados
 ```
 
 ## Done when

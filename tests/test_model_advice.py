@@ -24,7 +24,7 @@ class ModelAdvice(unittest.TestCase):
     def test_the_real_table_passes(self):
         self.assertEqual(problems(), [])
         advice, _ = check_skills.model_table(REF)
-        self.assertEqual(advice, ["sonnet low", "sonnet medium", "opus medium", "opus high"])
+        self.assertEqual(advice, ["sonnet low", "sonnet medium", "opus low", "opus medium", "opus high"])
 
     def test_sonnet_above_medium_is_refused(self):
         self.assertIn("sonnet high", problems(REF.replace("| `sonnet medium` |", "| `sonnet high` |"))[0])
@@ -42,7 +42,7 @@ class ModelAdvice(unittest.TestCase):
         self.assertIn("Checked", problems(today=CHECKED - datetime.timedelta(days=30))[0])
 
     def test_example_names_must_match_the_table(self):
-        good = {"a.md": "1. O rato anda e pula (opus medium): base\nOpus (the bigger one)"}
+        good = {"a.md": "1. O rato anda e pula (opus medium): base\n2. Contador de moedas (opus low): simples\nOpus (the bigger one)"}
         self.assertEqual(problems(texts=good), [])
         for bad in ("(opus max)", "(Opus 5.6 medium)", "(fable high)", "(sonnet high)"):
             self.assertEqual(len(problems(texts={"a.md": f"1. Uma parte {bad}: motivo"})), 1, bad)

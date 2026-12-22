@@ -48,12 +48,13 @@ The recommendation is advice, and the person does the switching. Write it the wa
 |---|---|
 | A small exact change: a text, a color, a number, a setting | `sonnet low` |
 | More of what the project already has (another enemy, item or page like the existing ones), or mostly writing | `sonnet medium` |
-| Everything else: the first part, anything new, movement, animation, 3D, screens where looks matter | `opus medium` |
+| Something new that is well defined and easy to check (a coin counter, a pause button) | `opus low` |
+| Everything else: the first part, anything new that isn't that simple, movement, animation, 3D, screens where looks matter | `opus medium` |
 | Systems that change each other, data that could be lost (a saved game too), money, logins, personal data, an error nobody knows the cause of | `opus high` |
 
 - The hardest thing in the part decides. In doubt, `opus medium`.
-- Never `sonnet` above `medium`: `opus medium` does better for about the same cost. `xhigh`, `max` and `fable` never go in a name; they are for after a failure.
-- **Step up after a failure.** The AI skipped something (a file, a check): one effort higher. It had everything it needed and still got it wrong: from `sonnet` to `opus medium`; from `opus`, to `high`, then `xhigh`. After that, split the part or change the approach. `fable` costs twice as much per token as `opus` and some plans charge it apart: say so, and leave the choice to the person.
+- Never `sonnet` above `medium`: `opus low` does better for about the same cost. `xhigh`, `max` and `fable` never go in a name; they are for after a failure.
+- **Step up after a failure.** The AI skipped something (a file, a check): one effort higher (from `sonnet medium`, to `opus low`). It had everything it needed and still got it wrong: from `sonnet` or `opus low` to `opus medium`; from there to `high`, then `xhigh`. After that, split the part or change the approach. `fable` costs twice as much per token as `opus` and some plans charge it apart: say so, and leave the choice to the person.
 - **Changing it before the part starts:** change the title, the file name and `Current part` in `STATUS.md` together.
 - **Switching:** `/model opus`, then `/effort medium`, one at a time. The choice stays for later conversations. A new model reads the whole conversation again, so switch between parts, never in the middle of one; in a long conversation, offer to do it in a new one (`pass-the-baton`) or to carry on without switching. Changing only the effort costs nothing extra.
 - **Another AI tool:** use its own names for its lighter and its main model. When you don't know them, leave the recommendation out of the names.
