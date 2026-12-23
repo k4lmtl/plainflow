@@ -57,7 +57,7 @@ Each part's name ends in the model and effort that suit it, and the AI shows the
 4. Saving the game (opus high): an error here loses data
 ```
 
-It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
+It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. On a one-off request outside the parts, it doesn't wait: if a lighter model or effort would do, it tells you in one line, once per conversation, and carries on. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
 
 ### When the AI stops to ask you
 

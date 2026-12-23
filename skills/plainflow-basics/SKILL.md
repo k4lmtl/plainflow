@@ -77,7 +77,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 - "STATUS.md template": when you create `STATUS.md`, or a key you need is missing from it.
 - "Saving a learning": before you save a learning, mark a rule never broken, or replace a learning.
 - "Memory outside the project": when the person asks you to remember something, or before you write anything to a memory kept outside the project.
-- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, or a part stays stuck.
+- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, the conversation's first one-off request comes, or a part stays stuck.
 - "Searching for secrets": before a project's first save, and before anything goes online.
 - "Older projects and no Python": when the project has `plainflow/DECISIONS.md`, or `Tools` says `python=no`.
 - "Without commands": when `Tools` says `commands=no` or `commands=partly`.

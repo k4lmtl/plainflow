@@ -35,6 +35,16 @@ class Skills(unittest.TestCase):
         rule3 = next(l for l in read("plainflow-basics").splitlines() if l.startswith("3. **Fresh eyes.**"))
         self.assertIn("before publishing", rule3)
 
+    def test_a_one_off_request_never_waits_for_a_model_switch(self):
+        steps = read("build-one-part").splitlines()
+        one_off = next(l for l in steps if "Kind: one-off" in l)
+        planned = next(l for l in steps if l.strip().startswith("- For a planned part"))
+        self.assertIn("without waiting", one_off)
+        self.assertIn("and wait.", planned)
+        stops = read("plainflow-basics").split("## Stop points", 1)[1]
+        self.assertIn("before a planned part that asks for another model", stops)
+        self.assertNotIn("one-off", stops)
+
     def test_tests_run_once_and_new_tests_still_go_red_first(self):
         part = read("build-one-part")
         self.assertIn("watch them fail for the right reason (red)", part)

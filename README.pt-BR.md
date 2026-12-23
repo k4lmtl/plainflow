@@ -57,7 +57,7 @@ O nome de cada parte termina com o modelo e o esforço que combinam com ela, e a
 4. Salvar a partida (opus high): um erro aqui perde dados
 ```
 
-É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
+É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, avisa em uma linha, uma vez por conversa, e continua. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
 
 ### Quando a IA para e pergunta
 
