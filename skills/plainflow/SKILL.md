@@ -44,7 +44,7 @@ Size the request by what it touches and what could go wrong. When unsure, pick t
 |---|---|---|
 | tiny | one small change in a project that works (a color, a text) | `build-one-part` → `check-it-works` → `save-progress` |
 | quick | something visual, or a trial to look at; the chosen draft is then built properly | `see-before-deciding` → `build-one-part` → `check-it-works` → `save-progress` |
-| small | one new feature in a project that works | `understand-the-idea` (one short round) → `build-one-part` → `check-it-works` → `save-progress` → `fresh-eyes-review` |
+| small | one new feature in a project that works | `understand-the-idea` (one short round) → `build-one-part` → `check-it-works` → `save-progress`, then `fresh-eyes-review` only when the feature carries risk (quality rule 3) |
 | full | a new project, or a big or fuzzy feature | every stage, in the order below |
 | careful | touches money, personal data, logins, other people, or anything that can't be undone | the full path, with a second, safety-focused reviewer in `fresh-eyes-review` |
 

@@ -34,8 +34,10 @@ The **plainflow** guide skill leads the way. It looks at what you asked for, cho
 
 1. **Golden example.** Before building, you and the AI agree on one example of the right result. Everything is checked against it.
 2. **Proof before "done".** The AI says it's done only after showing a screenshot of the app working, with what it expected and what appeared.
-3. **Fresh eyes.** Whoever built it doesn't review it. A helper with a clean start tries to break it.
+3. **Fresh eyes.** Whoever built it doesn't review it. A helper with a clean start tries to break it, before publishing and after risky work (saved games, money, logins, personal data), not after every small change.
 4. **Alarm.** Every error fixed leaves an automatic test that warns if the error ever comes back, proven by breaking it on purpose.
+
+To keep each task cheap with any Claude model, the AI runs only the tests of what it changed, and all of them once at the end; does what you asked and lists other ideas instead of building them; and builds no extra versions just to compare.
 
 ### Code map and decisions
 

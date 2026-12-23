@@ -1,0 +1,46 @@
+"""Runs the skill checks (rules, alarms, pointers) as part of the tests.
+
+Run from plainflow's root:  python -m unittest discover -s tests
+"""
+import contextlib
+import importlib.util
+import io
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_checker():
+    spec = importlib.util.spec_from_file_location("check_skills", ROOT / "tools" / "check_skills.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def read(skill):
+    return (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+
+
+class Skills(unittest.TestCase):
+    def test_every_skill_passes_the_checks(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = load_checker().main()
+        self.assertEqual(code, 0, out.getvalue())
+
+    def test_review_is_kept_for_risk_and_publishing(self):
+        small = next(l for l in read("plainflow").splitlines() if l.startswith("| small |"))
+        self.assertIn("only when the feature carries risk", small)
+        rule3 = next(l for l in read("plainflow-basics").splitlines() if l.startswith("3. **Fresh eyes.**"))
+        self.assertIn("before publishing", rule3)
+
+    def test_tests_run_once_and_new_tests_still_go_red_first(self):
+        part = read("build-one-part")
+        self.assertIn("watch them fail for the right reason (red)", part)
+        self.assertIn("Run all the automatic tests once", part)
+        self.assertIn("break the fix on purpose once", read("plainflow-basics"))
+
+
+if __name__ == "__main__":
+    unittest.main()

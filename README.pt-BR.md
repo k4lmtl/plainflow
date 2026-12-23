@@ -34,8 +34,10 @@ A skill guia **plainflow** conduz tudo. Ela olha o que você pediu, escolhe quan
 
 1. **Gabarito.** Antes de construir, você e a IA combinam um exemplo do resultado certo. Tudo é conferido com ele.
 2. **"Pronto" só com prova.** A IA só diz que terminou depois de mostrar uma captura de tela do app funcionando, com o que esperava e o que apareceu.
-3. **Olhar novo.** Quem construiu não revisa. Uma ajudante que começa do zero tenta quebrar.
+3. **Olhar novo.** Quem construiu não revisa. Uma ajudante que começa do zero tenta quebrar, antes de publicar e depois de trabalho arriscado (jogo salvo, dinheiro, login, dados pessoais), não a cada mudança pequena.
 4. **Alarme.** Cada erro corrigido deixa um teste automático que avisa se o erro voltar, provado quebrando de propósito.
+
+Para cada tarefa sair barata com qualquer modelo do Claude, a IA roda só os testes do que mudou, e todos uma vez no fim; faz o que você pediu e lista as outras ideias em vez de construí-las; e não constrói versões extras só para comparar.
 
 ### Mapa do código e decisões
 

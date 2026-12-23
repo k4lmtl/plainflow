@@ -87,8 +87,18 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 
 1. **Golden example.** Before building, get one concrete example of the right result in the person's words, such as "Ana paid 300, Beto 120, Caio nothing: Caio sends 140 to Ana and Beto sends 20." When the person can't give one, propose one from what they said and have them confirm it. It lives in the plan (`PLAN.md`, or the feature's file in `plans/`), and every check compares against it. For a tiny change, one sentence of expected result is enough ("the button turns green").
 2. **Proof before "done".** Say which proof you will show before you start. Say "done" only after showing it: a screenshot of the app used the way the person will use it, with what you expected and what appeared. Passing tests are not proof on their own. A project with no screen (documents, instructions for an AI) is proven by its output: use it the way it will be used and show the result next to the golden example. Without a screenshot tool, give the person three to five numbered steps and the expected result, and wait for their answer.
-3. **Fresh eyes.** Whoever built it does not check it. A helper with a clean context (a subagent, a new conversation, another AI) tries to break the work and fixes nothing.
-4. **Alarm.** Every fixed error leaves an alarm: an automatic test that turns red if the error comes back. Prove each alarm works: break the fix on purpose, show red, restore it, show green.
+3. **Fresh eyes.** Whoever built it does not check it. A helper with a clean context (a subagent, a new conversation, another AI) tries to break the work and fixes nothing. It runs before publishing, and after work that carries risk: a saved game or other data that could be lost, money, logins, personal data, or parts that change each other's data. A small change with none of these skips it.
+4. **Alarm.** Every fixed error leaves an alarm: an automatic test that turns red if the error comes back. Prove each alarm works: break the fix on purpose once, show red, restore it, show green.
+
+## Tests and scope
+
+These keep the work, and what it costs, to what was asked, whatever the model.
+
+- While building, run only the tests of what you changed, once each time it changes. Run all the tests once at the end of the part or fix. Don't run again tests that already passed, unless the code they cover changed since.
+- A new test seen red then green, and an alarm broken once on purpose (rule 4), are those tests of what you changed, not extra runs. Plant no other defects to test the tests.
+- Do what was asked. Other work worth doing goes on the `Later` line of `STATUS.md` and in one line to the person; it isn't built now. No second version built just to compare, and no timing or comparing old against new, unless the person asks.
+- Tell the person every fix you made, including one you found along the way.
+- A hard-to-repeat error, or a risky change (a saved game's format, data that could be lost), may be checked as much as it needs.
 
 ## Saves
 

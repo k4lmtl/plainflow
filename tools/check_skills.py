@@ -22,6 +22,7 @@ ALARMS = {
         "name the folder in your first message",
         # Test 1, golden example: the full path fits two sentences.
         "group the stages instead of listing all ten",
+        "only when the feature carries risk",
     ],
     # Test 1, golden example: no pile of technical terms in the overview.
     "plainflow-basics": [
@@ -40,11 +41,18 @@ ALARMS = {
         "about 12,000 characters at most",
         # Model and effort: without this stop point the AI would never wait for the switch.
         "before a planned part that asks for another model or effort than the one in use",
+        # Efficiency (any model): re-running passing tests, extra versions and
+        # self-planted defects made tasks several times longer for little gain.
+        "run only the tests of what you changed",
+        "Plant no other defects to test the tests",
+        "No second version built just to compare",
+        # Fresh eyes on every small change cost several times more; kept for risk.
+        "A small change with none of these skips it",
     ],
     # Test 1 review: a personal email went on a save made on another computer.
     "save-progress": ["Check the save identity"],
     # Fix check: stages that save directly skipped the identity check.
-    "fresh-eyes-review": ["If this review ended a side job"],
+    "fresh-eyes-review": ["If this review ended a side job", "not after every small change"],
     "prepare-the-base": [
         "every new download of the project, on any computer, needs this identity set again",
         "Called for the first save only",
@@ -66,7 +74,11 @@ ALARMS = {
         "Show the final list, one line per part",
     ],
     # Model and effort: a recommendation nobody sees before the part starts changes nothing.
-    "build-one-part": ["compare the model and effort at the end of its name with the ones in use"],
+    "build-one-part": [
+        "compare the model and effort at the end of its name with the ones in use",
+        "Build one version, not a second one to compare",
+        "Run all the automatic tests once",
+    ],
     "pass-the-baton": ["give the two commands to type first in the new conversation"],
     # Test 1: no entry for a plan that is mostly built.
     "know-the-project": [

@@ -1,11 +1,11 @@
 ---
 name: fresh-eyes-review
-description: Plainflow stage 9 - a helper who didn't build the work tries to break it and lists problems; the chosen ones are then fixed, each with an alarm. Use in a plainflow project before publishing or when the person asks for a review.
+description: Plainflow stage 9 - a helper who didn't build the work tries to break it and lists problems; the chosen ones are then fixed, each with an alarm. Use in a plainflow project before publishing, after risky work, or when the person asks for a review.
 ---
 
 # Fresh-eyes review
 
-This is quality rule 3: whoever built it doesn't check it. The builder knows the path they took and stops seeing around it. A fresh helper sees only what is there.
+This is quality rule 3: whoever built it doesn't check it. It runs before publishing and after risky work (`plainflow-basics`, rule 3 says what counts), not after every small change. The builder knows the path they took and stops seeing around it. A fresh helper sees only what is there.
 
 ## Steps
 
@@ -30,7 +30,7 @@ how serious (blocks use / annoying / cosmetic). Fix nothing.
 
 4. Tell the person the problems in plain words, grouped by how serious they are, with your recommendation of which to fix now.
 5. For each problem chosen: fix it, add its alarm (quality rule 4, proven by breaking it on purpose), run `check-it-works`, and save (`fix: ...`).
-6. Have a fresh reviewer check only the fixed problems.
+6. When a fixed problem blocked use or carries risk, have a fresh reviewer check only those fixes. Smaller fixes rest on their alarm and the proof from `check-it-works`.
 
 ## Done when
 
