@@ -9,7 +9,7 @@ A **part** is a thin slice that works from end to end: the screen, what happens 
 
 ## Steps
 
-Parts already exist and the person only asks which model or effort they need: give each `to do` part without a recommendation one (step 3, naming as in step 5, `Current part` included), save, show the list of step 7 and stop there.
+Parts already exist and the person only asks which model or effort they need: give each `to do` part without a recommendation one (step 3, naming as in step 5, `Current part` included), save, answer with one line per `to do` part (its name, then why in a few words) and stop there.
 
 1. Load the `plainflow-basics` skill. Read the plan (`STATUS.md` says where) and `GLOSSARY.md`.
 2. Draft the parts:
@@ -19,7 +19,15 @@ Parts already exist and the person only asks which model or effort they need: gi
    - Setup that later parts need comes first.
    - A plan that already has phases keeps their order; each phase becomes one or more parts.
 3. For each part decide: a title, what the person will see when it's done, which parts must come before it, and its proof (which screen, which result; the golden example where it fits). Then choose its model and effort by the table in `plainflow-basics`, REFERENCE.md, "Model and effort for a part". Where the order allows it, put parts with the same recommendation next to each other, so the person switches less.
-4. Stop point: show the person the parts as a numbered list, one line each: the name with its model and effort, and the proof it will show. Ask: is the size right, is the order right, should any part be merged or split? Change and ask again until they say yes.
+4. Stop point: show the person the parts as a numbered list, one line each: the name with its model and effort, why that choice in a few words, and the proof it will show. Say once that the model and effort are advice and the person does the switching. Ask: is the size right, is the order right, should any part be merged or split? Change and ask again until they say yes. This is the only time the list is shown: after the yes, the recommendation lives in each part's name.
+
+```
+1. O rato anda e pula (opus medium): é a base do jogo. Prova: captura do rato no alto do pulo
+2. Mais dois inimigos (sonnet medium): repete o que já existe. Prova: captura com os três na tela
+3. Contador de moedas (opus low): é novo, mas simples. Prova: captura antes e depois de pegar uma
+4. Salvar a partida (opus high): um erro aqui perde dados. Prova: fechar, abrir e continuar de onde parou
+```
+
 5. Write one file per part, `plainflow/parts/NN-short-name-<model>-<effort>.md` (`03-pulo-duplo-opus-medium.md`), numbered in build order and after the highest number already in `parts/`, so earlier parts are never overwritten:
 
 ```
@@ -39,15 +47,7 @@ Comes after: <none, or part numbers>
 ```
 
 6. Write `STATUS.md`: current part, the first new part; next step `prepare-the-base` while there is no save history, or the project needs code and `Start` is `none yet`; otherwise `build-one-part`. Save (`docs: divide o plano em partes`).
-7. Show the final list, one line per part: its name, then why that model and effort in a few words. Say once that it is advice and the person does the switching.
-
-```
-1. O rato anda e pula (opus medium): é a base do jogo
-2. Mais dois inimigos (sonnet medium): repete o que já existe
-3. Contador de moedas (opus low): é novo, mas simples e fácil de conferir
-4. Salvar a partida (opus high): um erro aqui perde dados
-```
 
 ## Done when
 
-The person approved the parts and every part has its file with a proof, and they saw the list with the model and effort of each.
+The person approved the parts and every part has its file with a proof.

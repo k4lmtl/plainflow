@@ -48,7 +48,7 @@ Dois programas pequenos vêm com as skills, em `skills/plainflow-basics/scripts/
 
 ### Qual modelo usar em cada parte
 
-O nome de cada parte termina com o modelo e o esforço que combinam com ela, e a IA mostra a lista inteira depois de montar as partes:
+O nome de cada parte termina com o modelo e o esforço que combinam com ela. Você os vê, com o motivo de cada um, na lista que aprova:
 
 ```
 1. O rato anda e pula (opus medium): é a base do jogo

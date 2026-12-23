@@ -35,6 +35,14 @@ class Skills(unittest.TestCase):
         rule3 = next(l for l in read("plainflow-basics").splitlines() if l.startswith("3. **Fresh eyes.**"))
         self.assertIn("before publishing", rule3)
 
+    def test_the_model_of_each_part_is_shown_once_at_the_approval(self):
+        split = read("split-into-parts")
+        approval = next(l for l in split.splitlines() if l.startswith("4. Stop point"))
+        self.assertIn("the name with its model and effort, why that choice", approval)
+        after = split.split("5. Write one file per part", 1)[1]
+        self.assertNotIn("list, one line per part", after)
+        self.assertNotIn("7. ", after)
+
     def test_a_one_off_request_never_waits_for_a_model_switch(self):
         steps = read("build-one-part").splitlines()
         one_off = next(l for l in steps if "Kind: one-off" in l)

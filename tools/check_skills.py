@@ -68,10 +68,10 @@ ALARMS = {
     "write-the-plan": ["keep it: write the new plan to `plainflow/plans/"],
     "split-into-parts": [
         "after the highest number already in `parts/`",
-        # Model and effort: the person asked for them in each part's name and in a list.
+        # Model and effort: in each part's name, seen once in the list the person approves.
         "# NN: <title> (<model> <effort>)",
         "`plainflow/parts/NN-short-name-<model>-<effort>.md`",
-        "Show the final list, one line per part",
+        "This is the only time the list is shown",
     ],
     # Model and effort: a recommendation nobody sees before the part starts changes nothing.
     "build-one-part": [

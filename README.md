@@ -48,7 +48,7 @@ Two small programs come with the skills, in `skills/plainflow-basics/scripts/`. 
 
 ### Which model for each part
 
-Each part's name ends in the model and effort that suit it, and the AI shows the whole list once the parts are made:
+Each part's name ends in the model and effort that suit it. You see them, with the reason for each, in the list you approve:
 
 ```
 1. The mouse walks and jumps (opus medium): the base of the game
