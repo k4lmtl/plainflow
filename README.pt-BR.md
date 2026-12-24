@@ -34,7 +34,7 @@ A skill guia **plainflow** conduz tudo. Ela olha o que você pediu, escolhe quan
 
 1. **Gabarito.** Antes de construir, você e a IA combinam um exemplo do resultado certo. Tudo é conferido com ele.
 2. **"Pronto" só com prova.** A IA só diz que terminou depois de mostrar uma captura de tela do app funcionando, com o que esperava e o que apareceu.
-3. **Olhar novo.** Quem construiu não revisa. Uma ajudante que começa do zero tenta quebrar, antes de publicar e depois de trabalho arriscado (jogo salvo, dinheiro, login, dados pessoais), não a cada mudança pequena.
+3. **Olhar novo.** Quem construiu não revisa. Uma ajudante que começa do zero tenta quebrar, antes de publicar e logo depois de cada parte arriscada (jogo salvo, dinheiro, login, dados pessoais), não a cada mudança pequena.
 4. **Alarme.** Cada erro corrigido deixa um teste automático que avisa se o erro voltar, provado quebrando de propósito.
 
 Para cada tarefa sair barata com qualquer modelo do Claude, a IA roda só os testes do que mudou, e todos uma vez no fim; faz o que você pediu e lista as outras ideias em vez de construí-las; e não constrói versões extras só para comparar.
@@ -57,7 +57,7 @@ O nome de cada parte termina com o modelo e o esforço que combinam com ela. Voc
 4. Salvar a partida (opus high): um erro aqui perde dados
 ```
 
-É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, avisa em uma linha, uma vez por conversa, e continua. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
+É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, ou se o pedido precisa de um mais forte, avisa em uma linha e continua. Isso vem uma vez por conversa, menos nos pedidos arriscados, que recebem o aviso sempre. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
 
 ### Quando a IA para e pergunta
 

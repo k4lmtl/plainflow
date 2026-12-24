@@ -34,7 +34,7 @@ The **plainflow** guide skill leads the way. It looks at what you asked for, cho
 
 1. **Golden example.** Before building, you and the AI agree on one example of the right result. Everything is checked against it.
 2. **Proof before "done".** The AI says it's done only after showing a screenshot of the app working, with what it expected and what appeared.
-3. **Fresh eyes.** Whoever built it doesn't review it. A helper with a clean start tries to break it, before publishing and after risky work (saved games, money, logins, personal data), not after every small change.
+3. **Fresh eyes.** Whoever built it doesn't review it. A helper with a clean start tries to break it, before publishing and right after each risky part (saved games, money, logins, personal data), not after every small change.
 4. **Alarm.** Every error fixed leaves an automatic test that warns if the error ever comes back, proven by breaking it on purpose.
 
 To keep each task cheap with any Claude model, the AI runs only the tests of what it changed, and all of them once at the end; does what you asked and lists other ideas instead of building them; and builds no extra versions just to compare.
@@ -57,7 +57,7 @@ Each part's name ends in the model and effort that suit it. You see them, with t
 4. Saving the game (opus high): an error here loses data
 ```
 
-It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. On a one-off request outside the parts, it doesn't wait: if a lighter model or effort would do, it tells you in one line, once per conversation, and carries on. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
+It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. On a one-off request outside the parts, it doesn't wait: if a lighter model or effort would do, or the request needs a stronger one, it tells you in one line and carries on. It says this once per conversation, except for risky requests, which get the warning every time. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
 
 ### When the AI stops to ask you
 

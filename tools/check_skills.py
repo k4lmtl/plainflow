@@ -23,6 +23,7 @@ ALARMS = {
         # Test 1, golden example: the full path fits two sentences.
         "group the stages instead of listing all ten",
         "only when the feature carries risk",
+        "`fresh-eyes-review` of that part alone when it carries risk",
     ],
     # Test 1, golden example: no pile of technical terms in the overview.
     "plainflow-basics": [
@@ -52,7 +53,14 @@ ALARMS = {
     # Test 1 review: a personal email went on a save made on another computer.
     "save-progress": ["Check the save identity"],
     # Fix check: stages that save directly skipped the identity check.
-    "fresh-eyes-review": ["If this review ended a side job", "not after every small change"],
+    "fresh-eyes-review": [
+        "If this review ended a side job",
+        "not after every small change",
+        # A part's review must stay on that part, hand back to the next one, and not shrink the final review.
+        "only its part file and the saves that built it",
+        "parts already reviewed included",
+        "If it covered one planned part, point `STATUS.md` at the next part",
+    ],
     "prepare-the-base": [
         "every new download of the project, on any computer, needs this identity set again",
         "Called for the first save only",
@@ -77,8 +85,10 @@ ALARMS = {
     "build-one-part": [
         "compare the model and effort at the end of its name with the ones in use",
         # One-off requests ran on whatever model was on, however heavy; the notice never stops the work.
-        "see whether a lighter model or effort would do",
-        "say it in one line and carry on without waiting",
+        "lighter would do, or it needs stronger",
+        "say it in one line before any code and carry on without waiting",
+        # The risk review existed as a rule, but no step called it for a planned part.
+        "it gets its own review first",
         "Build one version, not a second one to compare",
         "Run all the automatic tests once",
     ],
@@ -170,8 +180,9 @@ def check_model_advice(ref, texts, today=None):
     # One day of slack: the date may come from another time zone.
     if when is None or when > (today or datetime.date.today()) + datetime.timedelta(days=1):
         problems.append('REFERENCE.md: the model table needs a "Checked: <date>, with <versions>" line, not in the future')
-    if "- **One-off requests** " not in section or "Say it once per conversation" not in section:
-        problems.append("REFERENCE.md: lost how a one-off request gets its notice, or that it comes once per conversation")
+    for phrase in ("- **One-off requests** ", "Say each kind once per conversation", "gets the stronger notice every time"):
+        if phrase not in section:
+            problems.append(f"REFERENCE.md: lost how a one-off request gets its notice: '{phrase}'")
     for where, text in texts.items():
         for name in IN_A_NAME.findall(text):
             if name not in advice:

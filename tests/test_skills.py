@@ -35,6 +35,16 @@ class Skills(unittest.TestCase):
         rule3 = next(l for l in read("plainflow-basics").splitlines() if l.startswith("3. **Fresh eyes.**"))
         self.assertIn("before publishing", rule3)
 
+    def test_a_risky_planned_part_is_reviewed_before_the_next(self):
+        order = next(l for l in read("plainflow").splitlines() if l.startswith("6. For each part"))
+        self.assertLess(order.index("`save-progress`"), order.index("`fresh-eyes-review` of that part alone when it carries risk"))
+        self.assertIn("7. `fresh-eyes-review` of all the work together", read("plainflow"))
+        last = next(l for l in read("build-one-part").splitlines() if l.startswith("7. "))
+        self.assertIn("Stage: fresh-eyes-review", last)
+        self.assertIn("a review of one part alone doesn't count", read("publish-online"))
+        done = read("fresh-eyes-review").split("## Done when", 1)[1]
+        self.assertIn("(`Stage: build-one-part`) and carry on there", done)
+
     def test_the_model_of_each_part_is_shown_once_at_the_approval(self):
         split = read("split-into-parts")
         approval = next(l for l in split.splitlines() if l.startswith("4. Stop point"))

@@ -41,8 +41,8 @@ class ModelAdvice(unittest.TestCase):
             self.assertIn("Checked", problems(REF.replace(line, bad))[0])
         self.assertIn("Checked", problems(today=CHECKED - datetime.timedelta(days=30))[0])
 
-    def test_the_one_off_notice_must_stay_and_come_once(self):
-        for lost in ("- **One-off requests** ", "Say it once per conversation"):
+    def test_the_one_off_notice_must_stay_and_risk_is_never_silenced(self):
+        for lost in ("- **One-off requests** ", "Say each kind once per conversation", "gets the stronger notice every time"):
             self.assertIn("one-off", problems(REF.replace(lost, ""))[0])
 
     def test_example_names_must_match_the_table(self):

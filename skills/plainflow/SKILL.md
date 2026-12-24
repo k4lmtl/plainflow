@@ -55,8 +55,8 @@ Full order:
 3. `write-the-plan` (stop point)
 4. `split-into-parts` (stop point)
 5. `prepare-the-base`
-6. For each part, in order: `build-one-part` → `check-it-works` → `save-progress`
-7. `fresh-eyes-review`
+6. For each part, in order: `build-one-part` → `check-it-works` → `save-progress`, then `fresh-eyes-review` of that part alone when it carries risk (quality rule 3)
+7. `fresh-eyes-review` of all the work together
 8. `publish-online` (stop point)
 9. `write-the-docs`
 10. `look-after-it`

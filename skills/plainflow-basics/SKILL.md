@@ -77,7 +77,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 - "STATUS.md template": when you create `STATUS.md`, or a key you need is missing from it.
 - "Saving a learning": before you save a learning, mark a rule never broken, or replace a learning.
 - "Memory outside the project": when the person asks you to remember something, or before you write anything to a memory kept outside the project.
-- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, the conversation's first one-off request comes, or a part stays stuck.
+- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, a one-off request comes (once read, it holds for the conversation), or a part stays stuck.
 - "Searching for secrets": before a project's first save, and before anything goes online.
 - "Older projects and no Python": when the project has `plainflow/DECISIONS.md`, or `Tools` says `python=no`.
 - "Without commands": when `Tools` says `commands=no` or `commands=partly`.
@@ -87,7 +87,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 
 1. **Golden example.** Before building, get one concrete example of the right result in the person's words, such as "Ana paid 300, Beto 120, Caio nothing: Caio sends 140 to Ana and Beto sends 20." When the person can't give one, propose one from what they said and have them confirm it. It lives in the plan (`PLAN.md`, or the feature's file in `plans/`), and every check compares against it. For a tiny change, one sentence of expected result is enough ("the button turns green").
 2. **Proof before "done".** Say which proof you will show before you start. Say "done" only after showing it: a screenshot of the app used the way the person will use it, with what you expected and what appeared. Passing tests are not proof on their own. A project with no screen (documents, instructions for an AI) is proven by its output: use it the way it will be used and show the result next to the golden example. Without a screenshot tool, give the person three to five numbered steps and the expected result, and wait for their answer.
-3. **Fresh eyes.** Whoever built it does not check it. A helper with a clean context (a subagent, a new conversation, another AI) tries to break the work and fixes nothing. It runs before publishing, and after work that carries risk: a saved game or other data that could be lost, money, logins, personal data, or parts that change each other's data. A small change with none of these skips it.
+3. **Fresh eyes.** Whoever built it does not check it. A helper with a clean context (a subagent, a new conversation, another AI) tries to break the work and fixes nothing. It runs before publishing, and right after each part or request that carries risk: a saved game or other data that could be lost, money, logins, personal data, or parts that change each other's data. A small change with none of these skips it.
 4. **Alarm.** Every fixed error leaves an alarm: an automatic test that turns red if the error comes back. Prove each alarm works: break the fix on purpose once, show red, restore it, show green.
 
 ## Tests and scope

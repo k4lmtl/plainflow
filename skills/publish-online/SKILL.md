@@ -16,7 +16,7 @@ Publishing is a stop point: other people will see the result, and some steps are
    - Something people copy and use, such as code, a tool or instructions for AI: make the online copy public.
    The place sets the proof in step 5: the live address, the download, or the public copy.
 3. Run the checklist and report each item as done or missing:
-   - `fresh-eyes-review` ran and no problem that blocks use is open;
+   - `fresh-eyes-review` ran on all the work being published (a review of one part alone doesn't count) and no problem that blocks use is open;
    - all automatic tests pass;
    - no secrets or personal data in the files, in any save, or in the names and emails on the saves (`plainflow-basics`, REFERENCE.md, "Searching for secrets");
    - the learnings (`.trail/learnings/`) and the code map (`plainflow/MAP.md`) go out with the files: read every learning and the map's `what:` lines for secrets, personal data, private remarks about people, and the author names (they are the names on the saves). Take out what is found by editing that learning's file (the one time a saved learning is edited), or, with the person's yes, keep the folder out of what is published;
