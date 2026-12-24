@@ -41,6 +41,15 @@ class Skills(unittest.TestCase):
         for later in ("code_map.py --focus", "GLOSSARY.md", "Test first", "Kind: one-off"):
             self.assertLess(line, steps.index(later), later)
 
+    def test_what_must_be_said_goes_in_a_message_and_stops_hold_in_a_project_thread(self):
+        basics = read("plainflow-basics")
+        self.assertIn("send it in a message to them", basics.split("## The person's project files", 1)[0])
+        stops = basics.split("## Stop points", 1)[1]
+        self.assertIn("a thread of a Claude Code Project", stops)
+        self.assertIn("doesn't answer it", stops)
+        self.assertIn('"Stop points"', read("build-one-part"))
+        self.assertIn('"Expected: ... / Appeared: ..."', read("check-it-works"))
+
     def test_a_risky_planned_part_is_reviewed_before_the_next(self):
         order = next(l for l in read("plainflow").splitlines() if l.startswith("6. For each part"))
         self.assertLess(order.index("`save-progress`"), order.index("`fresh-eyes-review` of that part alone when it carries risk"))

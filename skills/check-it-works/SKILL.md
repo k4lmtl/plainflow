@@ -13,7 +13,7 @@ This is quality rule 2, proof before "done". The person can't read code, but the
 2. Start the project the way the person will (the command in `STATUS.md`, or opening the page). A project with no screen is used the way it will be used, and its output is the screenshot.
 3. Use it as a person would: click, type, go through the part's whole flow. Include the golden example, and one or two odd cases (empty, very long, wrong input, a number with a comma). If the plan mentions phones, check at phone size too. For a tiny change, checking the changed thing is enough.
 4. Take screenshots at the key moments and look at them yourself before showing anything.
-5. Report to the person, one line per check, next to its screenshot: "Expected: ... / Appeared: ...".
+5. Send the person one message with the screenshots and, next to each one, its line: "Expected: ... / Appeared: ...". A screenshot without that line is not a proof yet.
 6. Any difference means the part isn't done. Go back to `build-one-part`, fix, and check again.
 
 ## Without screenshots

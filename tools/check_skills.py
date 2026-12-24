@@ -38,6 +38,10 @@ ALARMS = {
         # Efficiency: decisions copied into a memory outside the project were read twice and drifted apart.
         "gets at most this one line",
         "save it as a learning, not in that memory",
+        # Real use, 2026-12-24: in a Project thread the AI read the stop and the "tell the person"
+        # rules, kept going, and left only a word in its progress checklist.
+        "A progress checklist, a status line or a note in a file doesn't count",
+        "asking and ending your turn there is the job done right, not a stalled task",
         # Efficiency: a big project's map cost more to read than it saved.
         "about 12,000 characters at most",
         # Model and effort: without this stop point the AI would never wait for the switch.
@@ -50,6 +54,8 @@ ALARMS = {
         # Fresh eyes on every small change cost several times more; kept for risk.
         "A small change with none of these skips it",
     ],
+    # Real use, 2026-12-24: screenshots went out with nothing to compare them with.
+    "check-it-works": ["A screenshot without that line is not a proof yet"],
     # Test 1 review: a personal email went on a save made on another computer.
     "save-progress": ["Check the save identity"],
     # Fix check: stages that save directly skipped the identity check.
