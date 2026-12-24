@@ -77,7 +77,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 - "STATUS.md template": when you create `STATUS.md`, or a key you need is missing from it.
 - "Saving a learning": before you save a learning, mark a rule never broken, or replace a learning.
 - "Memory outside the project": when the person asks you to remember something, or before you write anything to a memory kept outside the project.
-- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name, a one-off request comes (once read, it holds for the conversation), or a part stays stuck.
+- "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name or file, a one-off request comes (once read, it holds for the conversation), or a part stays stuck.
 - "Searching for secrets": before a project's first save, and before anything goes online.
 - "Older projects and no Python": when the project has `plainflow/DECISIONS.md`, or `Tools` says `python=no`.
 - "Without commands": when `Tools` says `commands=no` or `commands=partly`.
@@ -121,7 +121,7 @@ Passwords, keys and tokens live in `.env` or similar files that the saves skip, 
 Between stop points, carry on by yourself and report in one line as each stage ends. Stop and wait for the person's yes only:
 
 - to approve the plan, and to approve the split into parts;
-- before a planned part that asks for another model or effort than the one in use (`build-one-part`, step 1), because only the person can switch;
+- before a planned part that asks for another model or effort than the one in use, in its name or inside an older ticket: say what it asks for and what you are on (`build-one-part`, step 1), because only the person can switch;
 - before publishing;
 - before anything that can't be undone: deleting data or files the project didn't create, making files public, spending money, sending anything to other people.
 

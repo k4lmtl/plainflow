@@ -9,7 +9,7 @@ A **part** is a thin slice that works from end to end: the screen, what happens 
 
 ## Steps
 
-Parts already exist and the person only asks which model or effort they need: give each `to do` part without a recommendation one (step 3, naming as in step 5, `Current part` included), save, answer with one line per `to do` part (its name, then why in a few words) and stop there.
+Parts already exist and the person only asks which model or effort they need: give each `to do` part without a recommendation, in its name or inside an older ticket, one (step 3, naming as in step 5, `Current part` included), save, answer with one line per `to do` part (its name, then why in a few words) and stop there.
 
 1. Load the `plainflow-basics` skill. Read the plan (`STATUS.md` says where) and `GLOSSARY.md`.
 2. Draft the parts:

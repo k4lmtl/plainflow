@@ -57,7 +57,7 @@ O nome de cada parte termina com o modelo e o esforço que combinam com ela. Voc
 4. Salvar a partida (opus high): um erro aqui perde dados
 ```
 
-É uma sugestão. Quando a próxima parte pede outro modelo ou esforço, a IA passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, ou se o pedido precisa de um mais forte, avisa em uma linha e continua. Isso vem uma vez por conversa, menos nos pedidos arriscados, que recebem o aviso sempre. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
+É uma sugestão. Antes de cada parte, a IA diz qual modelo ela pede e em qual está. Quando são diferentes, ela passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, ou se o pedido precisa de um mais forte, avisa em uma linha e continua. Isso vem uma vez por conversa, menos nos pedidos arriscados, que recebem o aviso sempre. Tickets que você escreveu antes do plainflow ficam como estão: um modelo escrito dentro deles também vale. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
 
 ### Quando a IA para e pergunta
 

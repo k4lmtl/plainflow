@@ -57,7 +57,7 @@ Each part's name ends in the model and effort that suit it. You see them, with t
 4. Saving the game (opus high): an error here loses data
 ```
 
-It is advice. When the next part asks for another model or effort, the AI gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. On a one-off request outside the parts, it doesn't wait: if a lighter model or effort would do, or the request needs a stronger one, it tells you in one line and carries on. It says this once per conversation, except for risky requests, which get the warning every time. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
+It is advice. Before each part, the AI says which model the part asks for and which one it is on. When they differ, it gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits; you can also go ahead without switching. On a one-off request outside the parts, it doesn't wait: if a lighter model or effort would do, or the request needs a stronger one, it tells you in one line and carries on. It says this once per conversation, except for risky requests, which get the warning every time. Tickets you wrote before plainflow keep their files: a model written inside them counts too. The names carry no version number, so they keep pointing to the newest one. The table behind the choice, with the date it was last checked, is in `skills/plainflow-basics/REFERENCE.md`.
 
 ### When the AI stops to ask you
 

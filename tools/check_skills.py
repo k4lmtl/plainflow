@@ -41,7 +41,7 @@ ALARMS = {
         # Efficiency: a big project's map cost more to read than it saved.
         "about 12,000 characters at most",
         # Model and effort: without this stop point the AI would never wait for the switch.
-        "before a planned part that asks for another model or effort than the one in use",
+        "before a planned part that asks for another model or effort than the one in use, in its name or inside an older ticket",
         # Efficiency (any model): re-running passing tests, extra versions and
         # self-planted defects made tasks several times longer for little gain.
         "run only the tests of what you changed",
@@ -83,7 +83,11 @@ ALARMS = {
     ],
     # Model and effort: a recommendation nobody sees before the part starts changes nothing.
     "build-one-part": [
-        "compare the model and effort at the end of its name with the ones in use",
+        # Real use, 2026-12-24: a ticket from before plainflow named its model inside the file,
+        # and the AI built it on another model without a word.
+        "Before you read or change any code, write this line to the person, every time",
+        "it may be inside the file",
+        "Being asked to build the part is not the answer",
         # One-off requests ran on whatever model was on, however heavy; the notice never stops the work.
         "lighter would do, or it needs stronger",
         "say it in one line before any code and carry on without waiting",

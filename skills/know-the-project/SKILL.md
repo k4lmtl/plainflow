@@ -23,7 +23,7 @@ The person has already put work in. Respect it: understand it fully before sugge
 
 | What you found | Enter at |
 |---|---|
-| A written plan already split into parts that match how plainflow builds | Get the golden example first if the plan has none (ask, or propose one and confirm it), then `build-one-part` at the first part not done |
+| A written plan already split into parts that match how plainflow builds | Get the golden example first if the plan has none (ask, or propose one and confirm it), then `build-one-part` at the first part not done. The tickets stay as they are; a model and effort written inside them counts (`build-one-part`, step 1) |
 | A written plan that is mostly built already | Adopt it as below, then `split-into-parts` for only what is left; parts already built are not split again |
 | A written plan, with phases, tasks or only a description | Adopt it as the plan; write no new one. Write a short `plainflow/PLAN.md` that points to it and adds only what is missing, usually the golden example (ask the person for it). Then `split-into-parts`: each phase becomes one or more parts, in the plan's order |
 | Something broken that the person wants fixed | `look-after-it`, on the small path |
