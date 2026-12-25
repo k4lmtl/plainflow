@@ -261,7 +261,7 @@ def main():
                 problems.append(f"{where}: link to missing file {link}")
     check_reference(names, problems)
     ref = (SKILLS / "plainflow-basics" / "REFERENCE.md").read_text(encoding="utf-8")
-    pages = [SKILLS / name / "SKILL.md" for name in names] + [ROOT / "README.md", ROOT / "README.pt-BR.md"]
+    pages = [SKILLS / name / "SKILL.md" for name in names] + [ROOT / "README.md", ROOT / "README.pt-BR.md"] + sorted((ROOT / "docs").glob("*/*.md"))
     texts = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in pages if p.is_file()}
     problems += check_model_advice(ref, texts)
     # Alarm: without the leading slash, "plainflow/ export-ignore" also left the guide

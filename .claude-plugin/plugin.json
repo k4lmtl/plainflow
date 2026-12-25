@@ -1,0 +1,9 @@
+{
+  "name": "plainflow",
+  "displayName": "plainflow",
+  "description": "17 skills that take someone who doesn't code from an idea to a working site, app, game or tool, one small checked step at a time, or carry on a project already started.",
+  "author": { "name": "k4lmtl" },
+  "repository": "https://github.com/k4lmtl/plainflow",
+  "license": "MIT",
+  "keywords": ["non-technical", "beginners", "workflow", "planning", "no-code", "portuguese"]
+}

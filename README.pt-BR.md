@@ -1,95 +1,207 @@
-# plainflow
+<h1 align="center">plainflow</h1>
 
-*[Read in English](README.md)*
+<p align="center">
+  <strong>De uma ideia a um site, aplicativo ou jogo funcionando, conversando com o Claude.</strong><br>
+  Você diz o que quer com as suas palavras. A IA pergunta, constrói, mostra funcionando e salva cada passo.
+</p>
 
-O plainflow é um conjunto de skills de IA que leva uma pessoa sem conhecimento técnico de uma ideia até um projeto digital funcionando e publicado: um site, um aplicativo, um jogo, uma ferramenta. Ele também pega um projeto que alguém já começou e continua de onde parou.
+<p align="center">
+  <a href="README.md">English</a> · <b>Português</b>
+</p>
 
-Você conversa com a IA no seu idioma e em palavras simples. A IA faz a parte técnica, confere com capturas de tela antes de dizer que algo está "pronto", salva o progresso para que qualquer passo possa ser desfeito e só para para perguntar nos momentos importantes.
+<p align="center">
+  <img src="docs/img/pt-BR/cover.gif" width="768" alt="Exemplo em cinco passos: uma pessoa pede um site para dividir as contas da viagem, responde a uma pergunta aceitando a sugestão, escolhe um de dois rascunhos, vê a tela pronta com o resultado esperado e responde 'ainda não' quando a IA pergunta se publica">
+</p>
+
+<p align="center">
+  <sub>Exemplo feito para esta página. As telas são reais; as respostas da pessoa foram escritas para ele. <a href="docs/pt-BR/example.md">Veja o exemplo inteiro</a>.</sub>
+</p>
+
+<p align="center">
+  <a href="#o-que-você-pode-pedir">O que você pode pedir</a> ·
+  <a href="#como-funciona">Como funciona</a> ·
+  <a href="#instalar">Instalar</a> ·
+  <a href="#primeiro-uso">Primeiro uso</a> ·
+  <a href="#o-que-já-foi-testado">O que já foi testado</a> ·
+  <a href="#perguntas-comuns">Perguntas comuns</a>
+</p>
+
+O plainflow é um conjunto de 17 skills (instruções que o Claude segue) para quem não programa. Com elas, a IA trabalha em passos pequenos, com palavras simples e no seu idioma, e só interrompe você quando a decisão é sua.
+
+## O que você pode pedir
+
+Você não precisa aprender o nome das skills. Diga o que quer, e o plainflow escolhe quanto trabalho o pedido exige.
+
+| Você quer | O que acontece |
+| :- | :- |
+| **Algo novo:** um site, um aplicativo, um jogo, uma ferramenta | O caminho inteiro: perguntas, rascunhos, plano, uma parte de cada vez, revisão e publicação |
+| **Continuar um projeto** que você já começou | Ele lê o que existe, conta em que pé está e segue dali |
+| **Uma mudança pequena,** como uma cor ou um texto | Três passos: muda, mostra e salva |
+| **Consertar algo quebrado** | Ele faz o erro acontecer de novo, conserta e deixa um teste que avisa se voltar |
+| **Voltar** para como estava antes | Ele lista os salvamentos em palavras simples, e você escolhe um |
+
+[Veja cada etapa e o que ela faz](docs/pt-BR/stages.md).
 
 ## Como funciona
 
-A skill guia **plainflow** conduz tudo. Ela olha o que você pediu, escolhe quantas etapas são necessárias (trocar uma cor leva três; um aplicativo novo leva todas) e segue a ordem:
+1. **Primeiro, ele entende.** Você recebe poucas perguntas por vez, cada uma com uma resposta sugerida. Muitas vezes basta dizer "sim".
+2. **Você vê antes de decidir.** Quando a aparência importa, ele faz dois ou três rascunhos rápidos para você comparar.
+3. **Ele constrói uma parte pequena por vez.** Você aprova o plano e a lista de partes antes de qualquer construção.
+4. **Ele prova que cada parte funciona.** Você recebe uma imagem da tela, com o que era esperado e o que apareceu. Só então ele diz "pronto".
+5. **Ele salva no caminho.** Você pode voltar a qualquer salvamento.
 
-| Etapa | Skill | O que acontece |
-|---|---|---|
-| Início | `plainflow` | A guia: confere os recursos da IA, mede o tamanho do trabalho e conduz as etapas |
-| Projeto já começado | `know-the-project` | Lê o que existe e continua da etapa certa |
-| 1 | `understand-the-idea` | Perguntas em rodadas, cada uma com uma resposta sugerida; um dicionário do projeto; um exemplo do resultado certo |
-| 2 | `see-before-deciding` | Dois ou três rascunhos rápidos para escolher olhando (opcional) |
-| 3 | `write-the-plan` | Um plano curto, aprovado por você |
-| 4 | `split-into-parts` | Partes pequenas que funcionam sozinhas, aprovadas por você, cada uma com o modelo e o esforço recomendados no nome |
-| 5 | `prepare-the-base` | Pasta, ferramentas, primeiro salvamento, cópia online privada |
-| 6 | `build-one-part` | Uma parte de cada vez |
-| 7 | `check-it-works` | Prova com captura de tela: o que era esperado e o que apareceu |
-| 8 | `save-progress` | Salvamentos pequenos, e como voltar a qualquer um deles |
-| 9 | `fresh-eyes-review` | Uma ajudante que não construiu tenta quebrar |
-| 10 | `publish-online` | No ar, só depois do seu sim |
-| 11 | `write-the-docs` | A apresentação do projeto e as decisões importantes |
-| 12 | `look-after-it` | Corrigir erros de vez e aprender com cada sessão |
-| Apoio | `pass-the-baton` | Um resumo para continuar numa conversa nova |
-| Apoio | `explain-again` | A mesma coisa, mais simples |
-| Base | `plainflow-basics` | As regras que todas as etapas seguem e o dicionário de palavras simples |
-
-### Quatro regras de qualidade
-
-1. **Gabarito.** Antes de construir, você e a IA combinam um exemplo do resultado certo. Tudo é conferido com ele.
-2. **"Pronto" só com prova.** A IA só diz que terminou depois de mostrar uma captura de tela do app funcionando, com o que esperava e o que apareceu.
-3. **Olhar novo.** Quem construiu não revisa. Uma ajudante que começa do zero tenta quebrar, antes de publicar e logo depois de cada parte arriscada (jogo salvo, dinheiro, login, dados pessoais), não a cada mudança pequena.
-4. **Alarme.** Cada erro corrigido deixa um teste automático que avisa se o erro voltar, provado quebrando de propósito.
-
-Para cada tarefa sair barata com qualquer modelo do Claude, a IA roda só os testes do que mudou, e todos uma vez no fim; faz o que você pediu e lista as outras ideias em vez de construí-las; e não constrói versões extras só para comparar.
-
-### Mapa do código e decisões
-
-Dois programas pequenos vêm com as skills, em `skills/plainflow-basics/scripts/`. Eles só precisam do Python 3 e não enviam nada para lugar nenhum.
-
-- `code_map.py` escreve `plainflow/MAP.md`: para cada arquivo, o que ele define, quais arquivos usa e quais o usam. A IA lê esse mapa no começo de cada conversa em vez de ler o projeto inteiro de novo. Ele lê GDScript e cenas da Godot, JavaScript, TypeScript, HTML, CSS, Python e C#. O mapa fica abaixo de uns 12 mil caracteres (cerca de 3 mil tokens) mesmo em projetos de mil arquivos; o resto está a um comando de distância (`--focus`).
-- `learnings.py` guarda as decisões em `.trail/learnings/` (o que foi decidido, o que foi descartado, o que precisa de cuidado), no mesmo formato do [Trail-Code](https://github.com/trailhq/Trail-Code), e confere cada mudança contra elas antes de salvar. Uma decisão marcada como "regra que nunca se quebra" nunca é quebrada sem perguntar a você. Esses arquivos são a única cópia: se você usa um Projeto do Claude Code ou outra memória que dura entre conversas, ela recebe só uma linha apontando para eles.
-
-### Qual modelo usar em cada parte
-
-O nome de cada parte termina com o modelo e o esforço que combinam com ela. Você os vê, com o motivo de cada um, na lista que aprova:
-
-```
-1. O rato anda e pula (opus medium): é a base do jogo
-2. Mais dois inimigos (sonnet medium): repete o que já existe
-3. Contador de moedas (opus low): é novo, mas simples e fácil de conferir
-4. Salvar a partida (opus high): um erro aqui perde dados
-```
-
-É uma sugestão. Antes de cada parte, a IA diz qual modelo ela pede e em qual está. Quando são diferentes, ela passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera; você também pode seguir sem trocar. Num pedido avulso, fora das partes, ela não espera: se um modelo ou esforço mais leve basta, ou se o pedido precisa de um mais forte, avisa em uma linha e continua. Isso vem uma vez por conversa, menos nos pedidos arriscados, que recebem o aviso sempre. Tickets que você escreveu antes do plainflow ficam como estão: um modelo escrito dentro deles também vale. Os nomes não levam número de versão, então sempre apontam para a mais nova. A tabela por trás da escolha, com a data da última conferência, fica em `skills/plainflow-basics/REFERENCE.md`.
-
-### Quando a IA para e pergunta
-
-Para aprovar o plano, para aprovar as partes, quando uma parte combina com outro modelo ou esforço, antes de publicar e antes de qualquer coisa que não dá para desfazer. Criar contas, aceitar termos, pagar e digitar senhas são sempre passos seus; a IA deixa tudo pronto e guia você.
+**Quem manda é você.** A IA espera o seu sim para aprovar o plano e as partes, antes de publicar e antes de qualquer coisa que não dá para desfazer. Ela também espera quando uma parte combina com outro modelo do Claude, porque só você consegue trocar. Criar contas, pagar, aceitar termos e digitar senhas são sempre passos seus. [As regras que ele segue](docs/pt-BR/rules.md).
 
 ## Instalar
 
-O plainflow segue o formato aberto [Agent Skills](https://agentskills.io) (arquivos `SKILL.md`) e foi feito primeiro para o [Claude Code](https://claude.com/claude-code). Instale o conjunto inteiro: as etapas dependem umas das outras e da `plainflow-basics`.
+> [!NOTE]
+> Este repositório ainda é privado. Por enquanto, estes passos só funcionam para contas do GitHub com acesso a ele.
 
-Antes de começar, instale o Claude Code e entre na sua conta nele, seguindo os passos da página dele. Para abrir o Claude Code numa pasta, abra um terminal nela (veja "À mão" abaixo) e digite `claude`.
+**Antes de começar,** você precisa do [Claude Code](https://claude.com/claude-code), com a sua conta conectada, e do [git](https://git-scm.com/downloads), que ele usa para baixar o plainflow.
 
-1. Pegue os arquivos: na página do projeto no GitHub, escolha **Code → Download ZIP** e descompacte (ou baixe uma cópia com `git clone`).
-2. O jeito mais fácil: abra o Claude Code na pasta descompactada e peça *"Instale as skills da pasta skills como minhas skills pessoais, trocando qualquer versão antiga do plainflow."*
-3. Comece o seu projeto numa pasta nova e vazia, não na pasta baixada. Uma cópia feita com `git clone` guarda os arquivos de trabalho do próprio plainflow (`plainflow/`), então pedir o plainflow ali continuaria o projeto do próprio plainflow.
+Abra o Claude Code no terminal e cole esta linha:
 
-À mão: abra um terminal na pasta descompactada (no macOS, clique com o botão direito na pasta no Finder e escolha **Novo Terminal na Pasta**; no Windows, abra a pasta no Explorador de Arquivos, digite `powershell` na barra de endereço e aperte Enter). Depois copie todas as pastas de dentro de `skills/` para a sua pasta de skills pessoais:
+```text
+/plugin install plainflow --marketplace k4lmtl/plainflow
+```
 
-- macOS ou Linux: `mkdir -p ~/.claude/skills && cp -R skills/* ~/.claude/skills/`
-- Windows (PowerShell): `New-Item -ItemType Directory -Force $HOME\.claude\skills; Copy-Item -Recurse -Force skills\* $HOME\.claude\skills\`
+Para conferir, digite `/plainflow`: as skills aparecem na lista.
 
-Ao atualizar, a cópia troca as skills de mesmo nome; uma skill que a versão nova renomeou ou tirou continua lá até você apagar a pasta dela.
+<details>
+<summary><strong>No claude.ai</strong></summary>
+<br>
 
-Depois abra o Claude Code na pasta do seu projeto e diga o que quer fazer, por exemplo: *"Quero fazer um site para a minha padaria. Use o plainflow."*
+Assim o plainflow fica salvo na sua conta e também chega ao Claude Code quando você usa a mesma conta nele.
 
-## Para quem quer contribuir
+1. Abra a página [Plugins](https://claude.ai/customize/plugins).
+2. Escolha **Add > Add marketplace** (Adicionar > Adicionar marketplace).
+3. Digite `k4lmtl/plainflow`. Enquanto o repositório for privado, o Claude pede para você conectar a sua conta do GitHub.
+4. Escolha **plainflow** na lista e adicione.
 
-- As skills são escritas em inglês; a IA sempre conversa com a pessoa no idioma dela.
-- `python3 tools/check_skills.py` (ou `python` no Windows) confere todas as skills com as regras do formato (nome, descrição, tamanho, links, menções a outras skills e programas, e a tabela de modelo e esforço).
-- `python3 -m unittest discover -s tests` roda os testes do mapa do código e das decisões, em projetos pequenos em `tests/fixtures/` cujas ligações já são conhecidas, e da conferência de modelo e esforço.
-- As notas dos salvamentos seguem `tipo: descrição`, com a descrição no idioma de quem contribui.
-- A pasta `plainflow/` é o projeto do próprio plainflow, guardado com ele: situação, plano e diários de teste.
+Estes passos seguem as instruções do próprio Claude, mas ainda não foram testados com o plainflow. Para construir um projeto, use o Claude Code: ele trabalha direto na pasta do seu projeto.
+
+</details>
+
+<details>
+<summary><strong>Sem o git, ou no aplicativo para computador</strong></summary>
+<br>
+
+1. Nesta página, abra o botão verde **Code**, escolha **Download ZIP** e descompacte.
+2. Abra o Claude Code na pasta descompactada e peça: *"Instale as skills da pasta skills como minhas skills pessoais, trocando qualquer versão antiga do plainflow."*
+
+</details>
+
+Já tem um plainflow antigo, ou quer atualizar ou remover? Veja [Instalação em detalhe](docs/pt-BR/install.md).
+
+## Primeiro uso
+
+1. Crie uma pasta nova e vazia para o seu projeto e abra o Claude Code nela.
+2. Diga o que quer e acrescente "Use o plainflow":
+
+```text
+Quero fazer um site
+para a minha padaria.
+Use o plainflow.
+```
+
+A primeira resposta diz em que pasta ele vai trabalhar, explica o caminho em duas frases e traz as primeiras perguntas. Ficou em dúvida? Aceite a sugestão ou peça uma explicação mais simples.
+
+Mais pedidos para copiar:
+
+```text
+Já comecei um jogo nesta pasta
+e quero continuar. Use o plainflow.
+```
+
+```text
+Deixe o botão do menu maior.
+```
+
+```text
+Não entendi. Explique mais simples.
+```
+
+```text
+Mostre os salvamentos anteriores.
+Quero voltar para um deles.
+```
+
+> [!TIP]
+> Quando a conversa fica longa, a IA oferece um resumo e uma linha para colar numa conversa nova. Aceite: uma conversa nova com um bom resumo funciona melhor do que uma longa demais.
+
+## O que já foi testado
+
+O plainflow é novo. Esta tabela mostra o que já foi usado de verdade até agora.
+
+| Parte | Já usado | Ainda não |
+| :- | :- | :- |
+| Começar de uma ideia | o exemplo desta página, da primeira pergunta até duas partes prontas, com as respostas da pessoa escritas para ele | um projeto novo de alguém que não programa, do começo ao fim |
+| Continuar um projeto | um jogo real, já começado, no Claude Code: construir, provar e salvar funcionaram | outros tipos de projeto |
+| Esperar antes de uma parte que combina com outro modelo | funcionou nesse jogo, depois de um lembrete | sem lembrete, num projeto real |
+| Revisão por uma ajudante nova | no próprio plainflow | num site ou aplicativo |
+| Publicar e o que vem depois | nada ainda | um projeto real passando por essas etapas |
+| Instalar | no Claude Code, no Linux | a instalação em uma linha no Windows e no macOS; o claude.ai |
+
+**O que ele não faz:** ele não substitui um especialista onde um erro é grave, como pagamentos, saúde ou dados de outras pessoas. Nesses casos ele acrescenta uma segunda revisão, só de segurança, e mesmo assim vale pedir que alguém qualificado olhe.
+
+## Perguntas comuns
+
+<details>
+<summary><strong>Preciso saber programar?</strong></summary>
+<br>
+
+Não. A IA faz a parte técnica e resume em palavras simples. A sua parte é responder às perguntas, escolher, aprovar e dar os passos que só você pode dar, como criar uma conta.
+
+</details>
+
+<details>
+<summary><strong>Quanto custa?</strong></summary>
+<br>
+
+O plainflow é grátis. Ele roda no Claude, então usa a sua conta do Claude e os limites dela. Para gastar menos, ele sugere um modelo mais leve nas partes simples e não repete testes que já passaram.
+
+</details>
+
+<details>
+<summary><strong>Alguma coisa vai para a internet sem eu saber?</strong></summary>
+<br>
+
+Não. Ele sugere guardar uma cópia privada do seu projeto no GitHub, como reserva, e você pode dizer não. Publicar para outras pessoas sempre espera o seu sim, depois que ele conta quem vai ver, quanto custa e como tirar do ar.
+
+</details>
+
+<details>
+<summary><strong>Em que idioma ele fala?</strong></summary>
+<br>
+
+No seu. As skills estão escritas em inglês, mas a IA responde no idioma em que você escreve. O dicionário de palavras simples já vem em português e inglês; nos outros idiomas, a IA traduz.
+
+</details>
+
+<details>
+<summary><strong>Onde ficam os arquivos do meu projeto?</strong></summary>
+<br>
+
+Na pasta do seu projeto. O plainflow cria nela uma pasta chamada `plainflow/`, com o plano, as partes e em que pé está o trabalho, para qualquer conversa nova continuar. [Veja o que ele cria](docs/pt-BR/stages.md#o-que-ele-cria-no-seu-projeto).
+
+</details>
+
+<details>
+<summary><strong>Funciona em outras ferramentas de IA?</strong></summary>
+<br>
+
+As skills usam o formato aberto [Agent Skills](https://agentskills.io), que outras ferramentas também leem. O plainflow foi feito para o Claude Code e só foi usado no Claude.
+
+</details>
+
+## Para ir além
+
+- [O exemplo inteiro, passo a passo](docs/pt-BR/example.md)
+- [Cada etapa, e o que ela cria no seu projeto](docs/pt-BR/stages.md)
+- [As regras que ele segue, e qual modelo usar em cada parte](docs/pt-BR/rules.md)
+- [Instalação em detalhe](docs/pt-BR/install.md)
+- [Mexer no próprio plainflow](docs/pt-BR/develop.md)
 
 ## Créditos e licença
 
-Licença MIT, veja [LICENSE](LICENSE). O plainflow se apoia no trabalho de Matt Pocock, Addy Osmani, Lauren Tan e outras pessoas; veja [CREDITS.md](CREDITS.md).
+O plainflow parte de ideias de Matt Pocock, Addy Osmani, Lauren Tan e outros. O [CREDITS.md](CREDITS.md) (em inglês) diz o que veio de cada um. A [licença é a MIT](LICENSE): você pode usar, mudar e compartilhar, desde que as cópias mantenham o aviso.
