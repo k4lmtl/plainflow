@@ -75,7 +75,7 @@ Assim o plainflow fica salvo na sua conta e também chega ao Claude Code quando 
 3. Digite `k4lmtl/plainflow`. Se o Claude pedir, conecte a sua conta do GitHub.
 4. Escolha **plainflow** na lista e adicione.
 
-Quem criou o plainflow já o adicionou ao claude.ai na web, mas nenhum projeto foi construído lá ainda. Para construir um, use o Claude Code: ele trabalha direto na pasta do seu projeto.
+Instalar e atualizar por aqui já foi testado uma vez, na web, mas nenhum projeto foi construído lá ainda. Para construir um, use o Claude Code: ele trabalha direto na pasta do seu projeto.
 
 </details>
 
@@ -137,7 +137,7 @@ O plainflow é novo. Esta tabela mostra o que já foi usado de verdade até agor
 | Esperar antes de uma parte que combina com outro modelo | funcionou nesse jogo, depois de um lembrete | sem lembrete, num projeto real |
 | Revisão por uma ajudante nova | no próprio plainflow | num site ou aplicativo |
 | Publicar e o que vem depois | nada ainda | um projeto real passando por essas etapas |
-| Instalar | no Claude Code, no Linux; no claude.ai na web, por quem criou o plainflow | a instalação em uma linha no Windows e no macOS; construir um projeto no claude.ai |
+| Instalar | no Claude Code, no Linux; no claude.ai na web, instalar e atualizar uma vez | a instalação em uma linha no Windows e no macOS; construir um projeto no claude.ai |
 
 **O que ele não faz:** ele não substitui um especialista onde um erro é grave, como pagamentos, saúde ou dados de outras pessoas. Nesses casos ele acrescenta uma segunda revisão, só de segurança, e mesmo assim vale pedir que alguém qualificado olhe.
 

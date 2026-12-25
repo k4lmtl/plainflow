@@ -55,7 +55,7 @@ Copie o conjunto inteiro: as etapas dependem umas das outras e da `plainflow-bas
 
 ## No claude.ai
 
-Na página [Plugins](https://claude.ai/customize/plugins), use **Add > Add marketplace** e digite `k4lmtl/plainflow`, ou **Add > Upload plugin** com o ZIP da página do repositório, sem descompactar. Quem criou o plainflow já o adicionou ao claude.ai na web; o envio do ZIP ainda não foi testado.
+Na página [Plugins](https://claude.ai/customize/plugins), use **Add > Add marketplace** e digite `k4lmtl/plainflow`, ou **Add > Upload plugin** com o ZIP da página do repositório, sem descompactar. O jeito do marketplace já foi testado uma vez, na web. O envio do ZIP ainda não foi testado.
 
 ## Conferir se funcionou
 
@@ -70,7 +70,7 @@ claude plugin marketplace update plainflow
 claude plugin update plainflow@plainflow
 ```
 
-- **claude.ai:** use **Check for updates** na página do plugin.
+- **claude.ai:** atualize o marketplace que você adicionou, `k4lmtl/plainflow`, com **Check for updates**. Essa opção é do marketplace, e não do plugin. Depois, abra uma conversa nova. Para não precisar fazer isso das próximas vezes, você pode ligar **Sync automatically** no marketplace.
 - **À mão:** repita a cópia. Uma skill que uma versão nova renomeou ou tirou continua lá até você apagar a pasta dela.
 
 ## Remover
@@ -87,6 +87,7 @@ Os seus projetos não são tocados.
 | :- | :- |
 | O Claude Code não consegue baixar o repositório | Confira se o git está instalado e se o nome é `k4lmtl/plainflow`. Se ainda falhar, use o ZIP. |
 | `/plainflow` não mostra nada | Abra uma conversa nova ou digite `/reload-plugins`. |
+| O claude.ai continua com a versão antiga depois de remover e adicionar o plugin | O claude.ai guarda uma cópia própria do marketplace. Atualize o marketplace, como explica [Atualizar](#atualizar). |
 | Cada skill aparece duas vezes | Você tem o plugin e as cópias feitas à mão. Apague um dos dois, como explica o começo desta página. |
 | A IA não segue as etapas | Diga no pedido: "Use o plainflow". |
 | Ele retoma o projeto do próprio plainflow | Você abriu o Claude Code numa cópia deste repositório. Comece o seu projeto numa pasta nova e vazia. |

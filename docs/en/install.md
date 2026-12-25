@@ -55,7 +55,7 @@ Copy the whole set: the stages rely on each other and on `plainflow-basics`.
 
 ## On claude.ai
 
-On the [Plugins](https://claude.ai/customize/plugins) page, use **Add > Add marketplace** and type `k4lmtl/plainflow`, or **Add > Upload plugin** with the ZIP from the repository page, without unzipping it. plainflow's author added it to claude.ai on the web; the ZIP upload hasn't been tried yet.
+On the [Plugins](https://claude.ai/customize/plugins) page, use **Add > Add marketplace** and type `k4lmtl/plainflow`, or **Add > Upload plugin** with the ZIP from the repository page, without unzipping it. The marketplace way has been tried once, on the web. The ZIP upload hasn't been tried yet.
 
 ## Checking that it worked
 
@@ -70,7 +70,7 @@ claude plugin marketplace update plainflow
 claude plugin update plainflow@plainflow
 ```
 
-- **claude.ai:** use **Check for updates** on the plugin's page.
+- **claude.ai:** update the marketplace you added, `k4lmtl/plainflow`, with **Check for updates**. That option belongs to the marketplace, not to the plugin. Then open a new conversation. To skip this step in the future, you can turn on **Sync automatically** for the marketplace.
 - **By hand:** repeat the copy. A skill that a new version renamed or removed stays behind until you delete its folder.
 
 ## Removing
@@ -87,6 +87,7 @@ Your projects are not touched.
 | :- | :- |
 | Claude Code can't download the repository | Check that git is installed and that the name is `k4lmtl/plainflow`. If it still fails, use the ZIP. |
 | `/plainflow` shows nothing | Open a new conversation, or type `/reload-plugins`. |
+| claude.ai still has the old version after you remove the plugin and add it again | claude.ai keeps its own copy of the marketplace. Update the marketplace, as explained in [Updating](#updating). |
 | Each skill appears twice | You have the plugin and the copies made by hand. Delete one of them, as explained at the top. |
 | The AI doesn't follow the stages | Say it in the request: "Use plainflow". |
 | It resumes plainflow's own project | You opened Claude Code in a copy of this repository. Start your project in a new, empty folder. |
