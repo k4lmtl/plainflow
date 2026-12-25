@@ -156,6 +156,46 @@ class Check(unittest.TestCase):
         titles = [n["title"] for n in learnings.live_learnings(self.folder)]
         self.assertEqual(titles, ["Scores may have halves"])
 
+    def test_same_title_on_the_same_day_replaces_only_the_old_one(self):
+        # Real use, 2026-12-25: both got the same id, so the new one replaced itself and vanished.
+        folder = project()
+        notes = folder / learnings.FOLDER
+        for text in ("- First.", "- Second.", "- Third."):
+            saved = {learnings.read_learning(p)["id"] for p in notes.glob("*.md")}
+            last = [n["id"] for n in learnings.live_learnings(folder)]
+            run(folder, "save", "--title", "Scores", "--touches", "src/score.gd", "--date", "2026-12-25",
+                *(["--replaces", last[0]] if last else []), stdin="## Decided\n" + text)
+            self.assertEqual(len({learnings.read_learning(p)["id"] for p in notes.glob("*.md")} - saved), 1)
+            out = run(folder, "list")[1]
+            self.assertIn(text[2:], out)
+            self.assertIn("1 learning(s)", out)
+        self.assertEqual(len(list(notes.glob("*.md"))), 3)  # nothing is overwritten
+        self.assertIn("Third.", run(folder, "check", "--files", "src/score.gd")[1])
+
+    def test_same_title_without_replacing_keeps_both(self):
+        folder = project()
+        for text in ("- First.", "- Second."):
+            run(folder, "save", "--title", "Scores", "--date", "2026-12-25", stdin="## Decided\n" + text)
+        first, second = learnings.live_learnings(folder)
+        self.assertNotEqual(first["id"], second["id"])
+
+    def test_files_saved_with_a_repeated_id_show_the_newest(self):
+        # What older versions of plainflow left behind: every file with one id, replacing itself.
+        folder = project()
+        notes = folder / learnings.FOLDER
+        notes.mkdir(parents=True)
+        names = ["2026-12-25-scores.md"] + [f"2026-12-25-scores-{n}.md" for n in range(2, 12)]
+        for i, name in enumerate(names):
+            replaces = "replaces: l-1a2b3c4d\n" if i else ""
+            (notes / name).write_text(f'---\ntitle: "Scores"\ndate: 2026-12-25\nid: l-1a2b3c4d\nstatus: active\n'
+                                      f"{replaces}---\n\n## Decided\n- Version {i + 1}.\n", encoding="utf-8")
+            self.assertEqual([n["path"].name for n in learnings.live_learnings(folder)], [name])
+        # The next one replaces them all, by the id they share.
+        run(folder, "save", "--title", "Scores", "--author", "", "--date", "2026-12-25",
+            "--replaces", "l-1a2b3c4d", stdin="## Decided\n- New.")
+        self.assertEqual(len(learnings.live_learnings(folder)), 1)
+        self.assertIn("New.", run(folder, "list")[1])
+
     def test_gone_file_is_reported_as_stale(self):
         (self.folder / "score.gd").unlink()
         code, out = run(self.folder, "list")

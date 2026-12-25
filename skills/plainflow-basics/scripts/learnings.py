@@ -108,13 +108,24 @@ def always_follow(note):
     return note["kind"] == "guardrail"
 
 
+def replaces(new, old):
+    """Whether one learning takes the place of another.
+
+    Older versions gave the same id to learnings with the same title and day. Those
+    are told apart by file name (scores.md, scores-2.md, ...): only a later file replaces.
+    """
+    if not new["replaces"] or new["replaces"] != old["id"]:
+        return False
+    order = [(len(n["path"].name), n["path"].name) for n in (old, new)]
+    return new["id"] != old["id"] or order[0] < order[1]
+
+
 def live_learnings(root):
     folder = Path(root) / FOLDER
     if not folder.is_dir():
         return []
     notes = [read_learning(p) for p in sorted(folder.glob("*.md"))]
-    replaced = {n["replaces"] for n in notes if n["replaces"]}
-    return [n for n in notes if n["status"] in ("", "active") and n["id"] not in replaced]
+    return [n for n in notes if n["status"] in ("", "active") and not any(replaces(m, n) for m in notes)]
 
 
 def section_lead(body, heading):
@@ -159,9 +170,14 @@ def cmd_save(args):
         return 2
     author = args.author or (git(root, "config", "user.name") or "").strip() or "plainflow"
     today = args.date or date.today().isoformat()
-    ident = "l-" + hashlib.sha1(f"{title}|{today}|{author}".encode()).hexdigest()[:8]
     folder = root / FOLDER
     folder.mkdir(parents=True, exist_ok=True)
+    taken = {read_learning(p)["id"] for p in folder.glob("*.md")} | {args.replaces}
+    seed = f"{title}|{today}|{author}"
+    ident, n = "", 1
+    while not ident or ident in taken:  # the same title on the same day still gets its own id
+        ident = "l-" + hashlib.sha1((seed if n == 1 else f"{seed}|{n}").encode()).hexdigest()[:8]
+        n += 1
     name = f"{today}-{slug(title)}.md"
     n = 2
     while (folder / name).exists():
