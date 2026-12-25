@@ -55,7 +55,7 @@ Copy the whole set: the stages rely on each other and on `plainflow-basics`.
 
 ## On claude.ai
 
-On the [Plugins](https://claude.ai/customize/plugins) page, use **Add > Add marketplace** and type `k4lmtl/plainflow`, or **Add > Upload plugin** with the ZIP from the repository page, without unzipping it. Neither one has been tried with plainflow yet.
+On the [Plugins](https://claude.ai/customize/plugins) page, use **Add > Add marketplace** and type `k4lmtl/plainflow`, or **Add > Upload plugin** with the ZIP from the repository page, without unzipping it. plainflow's author added it to claude.ai on the web; the ZIP upload hasn't been tried yet.
 
 ## Checking that it worked
 
@@ -85,7 +85,7 @@ Your projects are not touched.
 
 | What you see | What to do |
 | :- | :- |
-| Claude Code can't download the repository | Check that git is installed and that the name is `k4lmtl/plainflow`. While the repository is private, your computer must also be signed in to a GitHub account with access. The ZIP is the way around both. |
+| Claude Code can't download the repository | Check that git is installed and that the name is `k4lmtl/plainflow`. If it still fails, use the ZIP. |
 | `/plainflow` shows nothing | Open a new conversation, or type `/reload-plugins`. |
 | Each skill appears twice | You have the plugin and the copies made by hand. Delete one of them, as explained at the top. |
 | The AI doesn't follow the stages | Say it in the request: "Use plainflow". |

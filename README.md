@@ -54,9 +54,6 @@ You don't need to learn the names of the skills. Say what you want, and plainflo
 
 ## Install
 
-> [!NOTE]
-> This repository is still private. For now, these steps work only for GitHub accounts that have access to it.
-
 **Before you start,** you need [Claude Code](https://claude.com/claude-code), signed in to your account, and [git](https://git-scm.com/downloads), which it uses to download plainflow.
 
 Open Claude Code in the terminal and paste this line:
@@ -75,10 +72,10 @@ This saves plainflow to your account, so it also reaches Claude Code when you us
 
 1. Open the [Plugins](https://claude.ai/customize/plugins) page.
 2. Choose **Add > Add marketplace**.
-3. Type `k4lmtl/plainflow`. While the repository is private, Claude asks you to connect your GitHub account.
+3. Type `k4lmtl/plainflow`. If Claude asks, connect your GitHub account.
 4. Pick **plainflow** from the list and add it.
 
-These steps follow Claude's own instructions, but they haven't been tried with plainflow yet. To build a project, use Claude Code: it works directly in your project's folder.
+plainflow's author added it to claude.ai on the web, but no project has been built there yet. To build one, use Claude Code: it works directly in your project's folder.
 
 </details>
 
@@ -140,7 +137,7 @@ plainflow is new. This table shows what has really been used so far.
 | Waiting before a part that suits another model | seen working in that game, after a reminder | without a reminder, in a real project |
 | Review by a fresh helper | on plainflow itself | on a site or an app |
 | Publishing and what comes after | nothing yet | a real project going through these stages |
-| Installing | in Claude Code, on Linux | the one-line install on Windows and macOS; claude.ai |
+| Installing | in Claude Code, on Linux; on claude.ai on the web, by plainflow's author | the one-line install on Windows and macOS; building a project on claude.ai |
 
 **What it doesn't do:** it doesn't replace a specialist where a mistake is serious, such as payments, health or other people's data. There it adds a second, safety-focused review, and you should still have someone qualified look.
 

@@ -55,7 +55,7 @@ Copie o conjunto inteiro: as etapas dependem umas das outras e da `plainflow-bas
 
 ## No claude.ai
 
-Na página [Plugins](https://claude.ai/customize/plugins), use **Add > Add marketplace** e digite `k4lmtl/plainflow`, ou **Add > Upload plugin** com o ZIP da página do repositório, sem descompactar. Nenhum dos dois foi testado com o plainflow ainda.
+Na página [Plugins](https://claude.ai/customize/plugins), use **Add > Add marketplace** e digite `k4lmtl/plainflow`, ou **Add > Upload plugin** com o ZIP da página do repositório, sem descompactar. Quem criou o plainflow já o adicionou ao claude.ai na web; o envio do ZIP ainda não foi testado.
 
 ## Conferir se funcionou
 
@@ -85,7 +85,7 @@ Os seus projetos não são tocados.
 
 | O que você vê | O que fazer |
 | :- | :- |
-| O Claude Code não consegue baixar o repositório | Confira se o git está instalado e se o nome é `k4lmtl/plainflow`. Enquanto o repositório for privado, o seu computador também precisa estar conectado a uma conta do GitHub com acesso. O ZIP resolve os dois casos. |
+| O Claude Code não consegue baixar o repositório | Confira se o git está instalado e se o nome é `k4lmtl/plainflow`. Se ainda falhar, use o ZIP. |
 | `/plainflow` não mostra nada | Abra uma conversa nova ou digite `/reload-plugins`. |
 | Cada skill aparece duas vezes | Você tem o plugin e as cópias feitas à mão. Apague um dos dois, como explica o começo desta página. |
 | A IA não segue as etapas | Diga no pedido: "Use o plainflow". |
