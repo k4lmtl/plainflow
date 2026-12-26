@@ -70,6 +70,10 @@ class Skills(unittest.TestCase):
         for rule in ("only after this one is saved", "not while the tests of this part are running",
                      "Being asked for several parts", "wait for the result"):
             self.assertIn(rule, intro)
+        # A request in the middle of a part still goes first, as the side job rule says.
+        self.assertIn("is a side job, not the next part", intro)
+        # Showing the proofs together at the end doesn't put off the saves.
+        self.assertIn("each part is still checked and saved before the next starts", read("check-it-works"))
 
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]

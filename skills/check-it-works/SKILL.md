@@ -31,4 +31,4 @@ Send the person three to five numbered steps to try, with what they should see a
 
 ## Done when
 
-Every item on the part's checklist has a screenshot (or the person's answer) showing the expected result, and the person has seen them. Proofs of parts built one after another can reach the person together, at the end of the run or at the next stop point; until then, none of those parts is called done to the person.
+Every item on the part's checklist has a screenshot (or the person's answer) showing the expected result, and the person has seen them. Proofs of parts built one after another can reach the person together, at the end of the run or at the next stop point, but each part is still checked and saved before the next starts; until then, none of those parts is called done to the person.
