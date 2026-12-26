@@ -124,6 +124,7 @@ Between stop points, carry on by yourself and report in one line as each stage e
 
 - to approve the plan, and to approve the split into parts;
 - before a planned part that asks for another model or effort than the one in use, in its name or inside an older ticket: say what it asks for and what you are on (`build-one-part`, step 1), because only the person can switch;
+- in a Claude Code Project, before the first part of each group, to give the steps for a new task (REFERENCE.md, "Tasks in a Claude Code Project"), even when the model stays the same. In the new task, the person's message that names the model and effort they chose is their answer to this stop and to the one above;
 - before publishing;
 - before anything that can't be undone: deleting data or files the project didn't create, making files public, spending money, sending anything to other people.
 

@@ -13,6 +13,7 @@
 
 - To approve the plan, and to approve the parts.
 - Before a planned part that suits another model or effort than the one in use.
+- In a Claude Code Project, before each group of parts, so you can start a new task.
 - Before publishing.
 - Before anything that can't be undone, such as deleting files, spending money or sending something to other people.
 

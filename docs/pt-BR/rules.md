@@ -13,6 +13,7 @@
 
 - Para aprovar o plano e para aprovar as partes.
 - Antes de uma parte planejada que combina com outro modelo ou esforço.
+- Num Projeto do Claude Code, antes de cada grupo de partes, para você começar uma tarefa nova.
 - Antes de publicar.
 - Antes de qualquer coisa que não dá para desfazer, como apagar arquivos, gastar dinheiro ou enviar algo a outras pessoas.
 

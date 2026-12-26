@@ -55,6 +55,15 @@ class Skills(unittest.TestCase):
             self.assertIn(rule, section)
         for skill in ("split-into-parts", "build-one-part"):
             self.assertIn('REFERENCE.md, "Tasks in a Claude Code Project"', read(skill))
+        # The change of task is a stop of its own: two groups can ask for the same model.
+        stops = read("plainflow-basics").split("## Stop points", 1)[1]
+        self.assertIn("before the first part of each group", stops)
+        self.assertIn("names the model and effort they chose", stops)
+        # What the person said they chose doesn't count when the task clearly runs on something else.
+        self.assertIn("the choice didn't take effect", section)
+        # A cloud task starts from the main copy, not from the last task's own copy.
+        self.assertIn("combined into the main copy", section)
+        self.assertIn("don't offer `pass-the-baton`", section)
 
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]
