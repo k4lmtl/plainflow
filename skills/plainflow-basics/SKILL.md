@@ -79,6 +79,7 @@ Never copy a learning, part of the map or the status into that memory: the AI wo
 - "Saving a learning": before you save a learning, mark a rule never broken, or replace a learning.
 - "Memory outside the project": when the person asks you to remember something, or before you write anything to a memory kept outside the project.
 - "Model and effort for a part": when you split the plan into parts, a planned part has no recommendation in its name or file, a one-off request comes (once read, it holds for the conversation), or a part stays stuck.
+- "Tasks in a Claude Code Project": when you work in a Claude Code Project (its main conversation or one of its tasks) and split a plan into parts, or the next planned part asks for another model or effort.
 - "Searching for secrets": before a project's first save, and before anything goes online.
 - "Older projects and no Python": when the project has `plainflow/DECISIONS.md`, or `Tools` says `python=no`.
 - "Without commands": when `Tools` says `commands=no` or `commands=partly`.

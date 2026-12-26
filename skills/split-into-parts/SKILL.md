@@ -19,7 +19,7 @@ Parts already exist and the person only asks which model or effort they need: gi
    - Setup that later parts need comes first.
    - A plan that already has phases keeps their order; each phase becomes one or more parts.
 3. For each part decide: a title, what the person will see when it's done, which parts must come before it, and its proof (which screen, which result; the golden example where it fits). Then choose its model and effort by the table in `plainflow-basics`, REFERENCE.md, "Model and effort for a part". Where the order allows it, put parts with the same recommendation next to each other, so the person switches less.
-4. Stop point: show the person the parts as a numbered list, one line each: the name with its model and effort, why that choice in a few words, and the proof it will show. Say once that the model and effort are advice and the person does the switching. Ask: is the size right, is the order right, should any part be merged or split? Change and ask again until they say yes. This is the only time the list is shown: after the yes, the recommendation lives in each part's name.
+4. Stop point: show the person the parts as a numbered list, one line each: the name with its model and effort, why that choice in a few words, and the proof it will show. Say once that the model and effort are advice and the person does the switching. In a Claude Code Project, also say in one line which parts go together in each task (`plainflow-basics`, REFERENCE.md, "Tasks in a Claude Code Project"). Ask: is the size right, is the order right, should any part be merged or split? Change and ask again until they say yes. This is the only time the list is shown: after the yes, the recommendation lives in each part's name.
 
 ```
 1. O rato anda e pula (opus medium): é a base do jogo. Prova: captura do rato no alto do pulo
@@ -46,7 +46,7 @@ Comes after: <none, or part numbers>
 - [ ] <criterion>
 ```
 
-6. Write `STATUS.md`: current part, the first new part; next step `prepare-the-base` while there is no save history, or the project needs code and `Start` is `none yet`; otherwise `build-one-part`. Save (`docs: divide o plano em partes`).
+6. Write `STATUS.md`: current part, the first new part; next step `prepare-the-base` while there is no save history, or the project needs code and `Start` is `none yet`; otherwise `build-one-part`. Save (`docs: divide o plano em partes`). In a Claude Code Project, when the next step is `build-one-part`, give the person the steps to start the first group in a new task (same section) and end your turn.
 
 ## Done when
 

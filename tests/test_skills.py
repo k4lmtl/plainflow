@@ -47,6 +47,15 @@ class Skills(unittest.TestCase):
         self.assertIn("a plan adopted earlier covers only itself", guide)
         self.assertIn("for this request", first)
 
+    def test_a_project_gets_one_task_per_group_of_parts(self):
+        ref = (ROOT / "skills" / "plainflow-basics" / "REFERENCE.md").read_text(encoding="utf-8")
+        section = ref.split("## Tasks in a Claude Code Project\n", 1)[1].split("\n## ", 1)[0]
+        for rule in ("**One task per group.**", "**One task at a time.**", "only the person changes",
+                     "answers the stop before the group's first part"):
+            self.assertIn(rule, section)
+        for skill in ("split-into-parts", "build-one-part"):
+            self.assertIn('REFERENCE.md, "Tasks in a Claude Code Project"', read(skill))
+
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]
         line = steps.index("the model comes first")

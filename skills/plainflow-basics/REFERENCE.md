@@ -56,7 +56,7 @@ The recommendation is advice, and the person does the switching. Write it the wa
 - Never `sonnet` above `medium`: `opus low` does better for about the same cost. `xhigh`, `max` and `fable` never go in a name; they are for after a failure.
 - **Step up after a failure.** The AI skipped something (a file, a check): one effort higher (from `sonnet medium`, to `opus low`). It had everything it needed and still got it wrong: from `sonnet` or `opus low` to `opus medium`; from there to `high`, then `xhigh`. After that, split the part or change the approach. `fable` costs twice as much per token as `opus` and some plans charge it apart: say so, and leave the choice to the person.
 - **Changing it before the part starts:** change the title, the file name and `Current part` in `STATUS.md` together.
-- **Switching:** `/model opus`, then `/effort medium`, one at a time. The choice stays for later conversations. In a thread of a Claude Code Project, use the model picker under the thread's message box, or name the model when asking for the task. A new model reads the whole conversation again, so switch between parts, never in the middle of one; in a long conversation, offer to do it in a new one (`pass-the-baton`) or to carry on without switching. Changing only the effort costs nothing extra.
+- **Switching:** `/model opus`, then `/effort medium`, one at a time. The choice stays for later conversations. In a Claude Code Project, prefer a new task for each group of parts ("Tasks in a Claude Code Project"); to switch in the same task, use the model picker under its message box. A new model reads the whole conversation again, so switch between parts, never in the middle of one; in a long conversation, offer to do it in a new one (`pass-the-baton`) or to carry on without switching. Changing only the effort costs nothing extra.
 - **One-off requests** (work outside the planned parts): no recommendation in the name, and no stop. When the table gives something lighter or stronger than what is in use, say so in one line, with the commands, before any code, and carry on.
   - Lighter: "Para pedidos pequenos como este, basta o Sonnet no esforço baixo: `/model sonnet`, depois `/effort low`. Vale a partir da sua próxima mensagem." In a long conversation (about three parts built in it), suggest only a lower effort.
   - Stronger: "Isto mexe no jogo salvo e pede o Opus no esforço alto. Vou seguir assim; para trocar antes, aperte Esc, digite `/model opus`, depois `/effort high`, e peça para continuar."
@@ -65,6 +65,23 @@ The recommendation is advice, and the person does the switching. Write it the wa
 - **Another AI tool:** use its own names for its lighter and its main model. When you don't know them, leave the recommendation out of the names.
 
 Checked: 2026-12-22, with Opus 5.6 and Sonnet 5.6. Score and cost per task then (Artificial Analysis): `sonnet` low 46, $0.56; medium 49, $0.74; high 54, $1.42. `opus` low 59, $1.44; medium 59, $1.62; high 61, $2.20; xhigh 62, $3.48; max 65, $11.56. When you know of a newer version, or this date is more than three months old, check first if you can: the names and levels at https://code.claude.com/docs/en/model-config, the scores and costs at https://artificialanalysis.ai. If a row no longer holds, recommend by what you found and tell the person in one line. If you can't check, use the table.
+
+## Tasks in a Claude Code Project
+
+In a Claude Code Project, a main conversation starts tasks (threads), each a conversation of its own. There, don't build every part in one long task with the person changing the effort in the middle, and don't open a task for every part either: each new task has to read the project again.
+
+- **One task per group.** A group is the parts next to each other, in the plan's order, with the same model and effort: parts 5 to 8 on `opus medium` are one group, part 9 on `opus high` is the next. Split a group longer than about four parts in two. The conversation that did the interview and the plan is already long, so the first group starts in a new task too.
+- **One task at a time.** The parts build on each other, and two tasks in the same folder can overwrite each other's changes.
+- **Before the change of task:** the last part is checked and saved, its own review is done when it carries risk (quality rule 3), and `STATUS.md` points at the next part. A task that runs in the cloud starts from the online copy, so the finished parts must be there first; one on the person's computer finds them in the folder.
+- **What the person does.** The main conversation can pick a task's model when asked, but the effort of new tasks is a setting of the Project that only the person changes. Give them these steps, filled in, and end your turn:
+  1. In **Project settings > General > Threads**, choose the model and the effort of the next group.
+  2. In the Project's main conversation, send one ready message. It says where the task runs, which parts, that they go one at a time from what is saved, and the pair they chose: "Comece uma tarefa nova no meu computador para as partes 5 a 8, uma por vez, com o plainflow, a partir do que está salvo. Já deixei o Opus no esforço médio. Pare quando a parte 8 terminar."
+  3. Check that the new task's model picker shows that pair.
+- **In the new task,** a message of the person that names the model and effort they chose answers the stop before the group's first part. Say the line of `build-one-part`, step 1, and carry on. When the group's last part is done, stop and give the steps for the next group.
+- The person may prefer to stay in the same task and switch in its model picker, or not switch. Follow their choice, and don't offer the change of task again before the next group.
+- When you can't tell whether this is a Project, treat it as an ordinary conversation.
+
+Checked: 2026-12-26, at https://code.claude.com/docs/en/claude-projects. The names of the settings may change; if the person doesn't find one, look there.
 
 ## Searching for secrets
 

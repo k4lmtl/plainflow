@@ -89,6 +89,8 @@ ALARMS = {
         "# NN: <title> (<model> <effort>)",
         "`plainflow/parts/NN-short-name-<model>-<effort>.md`",
         "This is the only time the list is shown",
+        # Real use, 2026-12-26: eight parts in one task of a Project, with the person changing the effort.
+        "which parts go together in each task",
     ],
     # Model and effort: a recommendation nobody sees before the part starts changes nothing.
     "build-one-part": [
@@ -102,6 +104,7 @@ ALARMS = {
         "say it in one line before any code and carry on without waiting",
         # The risk review existed as a rule, but no step called it for a planned part.
         "it gets its own review first",
+        "a new task for this part and the next ones with the same pair",
         "Build one version, not a second one to compare",
         "Run all the automatic tests once",
     ],
