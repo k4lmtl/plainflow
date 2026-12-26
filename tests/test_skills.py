@@ -43,6 +43,9 @@ class Skills(unittest.TestCase):
         self.assertIn("even if the request is already long and detailed", read("understand-the-idea").split("---")[1])
         first = next(l for l in read("write-the-plan").splitlines() if l.startswith("1. "))
         self.assertIn("call `understand-the-idea`", first)
+        # An adopted plan stays on the `Covered` line; it must not excuse a later big change.
+        self.assertIn("a plan adopted earlier covers only itself", guide)
+        self.assertIn("for this request", first)
 
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]

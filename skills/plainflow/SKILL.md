@@ -63,7 +63,7 @@ Full order:
 
 Tell the person the chosen path in two sentences, naming the stages in plain words. For the full path, group the stages instead of listing all ten: understand and plan; build part by part, checking and saving each one; review, publish, document and look after it. Write it in `STATUS.md`.
 
-On the full and careful paths the interview always comes first, even when the request arrives long and detailed: a list of wishes is the first answer, not a finished idea. Start `understand-the-idea` yourself, without waiting for the person to ask for questions. Until it ends, write no plan and build nothing of that feature. One batch of questions on the way to the plan is not the interview. Skip it only when `Covered` lists it or the person chooses to skip it (step 5). A separate error reported in the same message can be fixed first, as a side job.
+On the full and careful paths the interview always comes first, even when the request arrives long and detailed: a list of wishes is the first answer, not a finished idea. Start `understand-the-idea` yourself, without waiting for the person to ask for questions. Until it ends, write no plan and build nothing of that feature. One batch of questions on the way to the plan is not the interview. Skip it only when `Covered` lists it for this same request (a plan adopted earlier covers only itself, not a big change asked for later) or the person chooses to skip it (step 5). A separate error reported in the same message can be fixed first, as a side job.
 
 ## 5. Walk the path
 
