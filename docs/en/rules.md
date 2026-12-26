@@ -34,6 +34,8 @@ Claude comes in models with different strengths, and each can think more or less
 
 It is advice. Before each part, the AI says which model the part asks for and which one it is on. When they differ, it gives you the two commands to type (`/model` and `/effort` in Claude Code) and waits. You can also go ahead without switching.
 
+A part starts only after the one before it is checked and saved, even when you ask for several at once.
+
 In a Claude Code Project, it suggests a new task for each group of parts in a row with the same pair, one task at a time, so you don't change the effort in the middle of a long conversation. The effort of new tasks is a setting of yours, so it gives you the steps and a ready message.
 
 A one-off request, outside the parts, never waits: the AI tells you in one line if a lighter model would do or a stronger one is needed, and carries on. It says this once per conversation, except for risky requests, which get the warning every time.

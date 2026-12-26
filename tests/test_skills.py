@@ -65,6 +65,12 @@ class Skills(unittest.TestCase):
         self.assertIn("combined into the main copy", section)
         self.assertIn("don't offer `pass-the-baton`", section)
 
+    def test_the_next_part_waits_for_the_save(self):
+        intro = read("build-one-part").split("## Steps", 1)[0]
+        for rule in ("only after this one is saved", "not while the tests of this part are running",
+                     "Being asked for several parts", "wait for the result"):
+            self.assertIn(rule, intro)
+
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]
         line = steps.index("the model comes first")

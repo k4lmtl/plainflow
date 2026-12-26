@@ -5,7 +5,9 @@ description: Plainflow stage 6 - builds one part, proof and automatic test first
 
 # Build one part
 
-One part, from start to proof, before touching the next.
+One part, from start to save, before touching the next.
+
+The next part starts only after this one is saved (step 7), its own review included when it carries risk. Until then, write no code, tests or drawings for it and don't study its code, not even in a separate copy or through a helper, and not while the tests of this part are running: a failure there can change what the next part stands on, and two unsaved parts mixed in the files can't be undone one at a time. Being asked for several parts, or to keep going, doesn't change this. While the tests run, do what is left of this part: look at its screenshots, update its documents and the code map, prepare its proof message. With nothing left, wait for the result. If you notice that the next part has already begun, stop it, tell the person, finish and save this one alone, and only then go back to it.
 
 ## Steps
 

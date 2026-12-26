@@ -34,6 +34,8 @@ O Claude tem modelos com forças diferentes, e cada um pode pensar mais ou menos
 
 É uma sugestão. Antes de cada parte, a IA diz qual modelo ela pede e em qual está. Quando são diferentes, ela passa os dois comandos para você digitar (`/model` e `/effort` no Claude Code) e espera. Você também pode seguir sem trocar.
 
+Uma parte só começa depois de a anterior estar conferida e salva, mesmo quando você pede várias de uma vez.
+
 Num Projeto do Claude Code, ele sugere uma tarefa nova para cada grupo de partes seguidas com a mesma dupla, uma tarefa por vez. Assim, você não troca o esforço no meio de uma conversa longa. O esforço das tarefas novas é uma configuração sua, então ele passa os passos e a mensagem pronta.
 
 Um pedido avulso, fora das partes, nunca espera: a IA avisa em uma linha se um modelo mais leve basta ou se o pedido precisa de um mais forte, e continua. Isso vem uma vez por conversa, menos nos pedidos arriscados, que recebem o aviso sempre.

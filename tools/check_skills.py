@@ -104,6 +104,9 @@ ALARMS = {
         "say it in one line before any code and carry on without waiting",
         # The risk review existed as a rule, but no step called it for a planned part.
         "it gets its own review first",
+        # Real use, 2026-12-26: while the tests of part 5 ran, the AI wrote parts 6 and 7.
+        "The next part starts only after this one is saved",
+        "not while the tests of this part are running",
         "a new task for this part and the next ones with the same pair",
         "Build one version, not a second one to compare",
         "Run all the automatic tests once",
