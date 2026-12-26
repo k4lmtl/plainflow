@@ -16,6 +16,8 @@
 - Antes de publicar.
 - Antes de qualquer coisa que não dá para desfazer, como apagar arquivos, gastar dinheiro ou enviar algo a outras pessoas.
 
+Num projeto novo ou numa mudança grande, ele também entrevista você antes do plano, em rodadas de perguntas com respostas sugeridas, mesmo quando o pedido já vem detalhado. Você pode escolher pular.
+
 Entre esses pontos, ele segue sozinho e avisa em uma linha quando cada etapa termina. Criar contas, aceitar termos, pagar e digitar senhas são sempre passos seus: a IA deixa tudo pronto e guia você.
 
 ## Qual modelo usar em cada parte

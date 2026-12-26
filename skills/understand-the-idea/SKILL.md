@@ -1,6 +1,6 @@
 ---
 name: understand-the-idea
-description: Plainflow stage 1 - interviews the person in rounds with suggested answers until the idea is clear; saves the project dictionary and a golden example. Use in a plainflow project (a plainflow/ folder exists) when a new idea or feature isn't written down yet.
+description: Plainflow stage 1 - interviews the person in rounds with suggested answers until the idea is clear; saves the project dictionary and a golden example. Use in a plainflow project (a plainflow/ folder exists) when a new idea or feature has no written plan yet, even if the request is already long and detailed.
 ---
 
 # Understand the idea
@@ -10,7 +10,8 @@ Reach a shared understanding before anything is built. Picture the idea as a tre
 ## Steps
 
 1. Load the `plainflow-basics` skill. Read `plainflow/GLOSSARY.md` and `plainflow/STATUS.md` if they exist. If `STATUS.md` has no `Folder`, use the folder the guide named; confirm it with the person only when no guide ran. Then create `plainflow/` there.
-2. Ask in rounds, aiming for three; go further only while a big decision is still open, and tell the person why. A round holds the questions the person can answer now, without waiting on another open answer: at most five, easiest first, each numbered and with your recommended answer. Wait for the answers, then work out the next round. Cover, as the tree needs:
+2. A detailed request already answers some questions: write those answers down, don't ask them again, and ask about what they leave open, what they change in what exists, and what bothers the person today. Tell the person how many rounds you expect and what each is about.
+   Ask in rounds, aiming for three; go further only while a big decision is still open, and tell the person why. A round holds the questions the person can answer now, without waiting on another open answer: at most five, easiest first, each numbered and with your recommended answer. Wait for the answers, then work out the next round. Cover, as the tree needs:
    - who it is for, and the problem it solves for them;
    - the main moments: what someone does with it, start to finish;
    - where it lives: phone, computer, a web address, printed;

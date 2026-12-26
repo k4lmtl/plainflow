@@ -23,6 +23,9 @@ ALARMS = {
         # Test 1, golden example: the full path fits two sentences.
         "group the stages instead of listing all ten",
         "only when the feature carries risk",
+        # Real use, 2026-12-26: a detailed request went straight to the plan with one batch of
+        # questions; the interview only came when the person asked for it.
+        "the interview always comes first, even when the request arrives long and detailed",
         "`fresh-eyes-review` of that part alone when it carries risk",
     ],
     # Test 1, golden example: no pile of technical terms in the overview.

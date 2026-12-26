@@ -9,7 +9,7 @@ The plan records what was agreed. Later it is the ruler for building, checking a
 
 ## Steps
 
-1. Load the `plainflow-basics` skill. Read `GLOSSARY.md`, `STATUS.md` and the `## Draft` section of `PLAN.md`.
+1. Load the `plainflow-basics` skill. Read `GLOSSARY.md`, `STATUS.md` and the `## Draft` section of `PLAN.md`. No golden example confirmed by the person there means the interview hasn't happened: call `understand-the-idea` and come back after it, unless `Covered` lists it or the person chose to skip it.
 2. Build the plan from what is already known. Ask only about a real gap, in one round.
 3. Choose the tools: plain, free, well known and friendly to beginners. A simple web page beats an app with a server whenever it does the job. Give each choice one line of why.
 4. Write the plan in the person's language, using glossary words; the draft section's content moves into it. A first plan goes in `plainflow/PLAN.md`. When `PLAN.md` already holds a plan (a new feature in a built project), keep it: write the new plan to `plainflow/plans/NN-short-name.md`, numbered after the last one there, and add a line to `PLAN.md` that links it.

@@ -16,6 +16,8 @@
 - Before publishing.
 - Before anything that can't be undone, such as deleting files, spending money or sending something to other people.
 
+For a new project or a big change, it also interviews you before the plan, in rounds of questions with suggested answers, even when your request is already detailed. You can choose to skip this.
+
 Between these points it carries on by itself and tells you in one line as each stage ends. Creating accounts, accepting terms, paying and typing passwords are always your steps: the AI prepares everything and guides you.
 
 ## Which model for each part

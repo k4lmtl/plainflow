@@ -35,6 +35,15 @@ class Skills(unittest.TestCase):
         rule3 = next(l for l in read("plainflow-basics").splitlines() if l.startswith("3. **Fresh eyes.**"))
         self.assertIn("before publishing", rule3)
 
+    def test_a_detailed_request_still_gets_the_interview_before_the_plan(self):
+        guide = read("plainflow")
+        rule = guide.index("the interview always comes first")
+        self.assertLess(guide.index("| careful |"), rule)
+        self.assertLess(rule, guide.index("## 5. Walk the path"))
+        self.assertIn("even if the request is already long and detailed", read("understand-the-idea").split("---")[1])
+        first = next(l for l in read("write-the-plan").splitlines() if l.startswith("1. "))
+        self.assertIn("call `understand-the-idea`", first)
+
     def test_the_model_line_is_the_first_thing_in_a_planned_part(self):
         steps = read("build-one-part").split("## Steps", 1)[1]
         line = steps.index("the model comes first")
